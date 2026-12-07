@@ -125,19 +125,24 @@
             <td>The code is stored only in scrambled (hashed) form, for at most 10 minutes</td>
           </tr>
           <tr>
-            <td>Team Access cloud copy (only when you turn on Team Access): your drive list (names, sizes, connection status), client names, project statuses, notes, and the Team Log of who changed what</td>
+            <td>Team Access cloud copy (only when you turn on Team Access): your drive list (names, sizes, connection status), client names, project statuses, notes, and the Team Log of who changed what. Encrypted on your main computer before upload; we cannot read it</td>
             <td>So your paired phones and your Studio Plan Companion computer can see them when they are away from your main computer's network</td>
             <td>While Team Access is on. Records of deleted items are removed after 30 days. Turn Team Access off and ask us to delete the copy at any time</td>
           </tr>
           <tr>
-            <td>Messages between your own devices, passed through our cloud when a phone or Companion is away from your network</td>
+            <td>Messages between your own devices, passed through our cloud when a phone or Companion is away from your network. Encrypted on the sending device; we cannot read them</td>
             <td>To deliver those requests to your main computer</td>
             <td>Deleted automatically within 10 minutes</td>
           </tr>
           <tr>
-            <td>Cloud Backup (paid plans, only if you turn it on): a copy of Ateron's own database: drive catalogue, clients, notes, activity, Team Log and settings. It never includes your app passcode, recovery key or licence</td>
+            <td>Cloud Backup (paid plans, only if you turn it on): a copy of Ateron's own database: drive catalogue, clients, notes, activity, Team Log and settings. It never includes your app passcode, recovery key or licence. Each backup is encrypted on your computer with your studio's own recovery code before upload; we cannot read it</td>
             <td>So you can restore Ateron after reinstalling or on a new computer</td>
             <td>Backups written in the last 30 days, plus the newest 3, for each of your computers</td>
+          </tr>
+          <tr>
+            <td>Backup recovery code, only if "Allow recovery through my email login" is on (it is unless you turn it off): a protected copy of the code that unlocks your backups</td>
+            <td>So a new computer can unlock your backups after you log in with the email you bought Ateron with, if the written-down code is lost</td>
+            <td>Until you turn the switch off (then it is deleted) or replace the code; we keep at most 20 per licence. The one-time permission created by an email login expires after 30 minutes</td>
           </tr>
           <tr>
             <td>Payments, once online purchase is available: your name, email, phone, the amount and an order number, received from our payment provider. We never see your card or bank details</td>
@@ -189,11 +194,13 @@
     <h2>7. How we protect it</h2>
     <ul>
       <li>Everything sent between Ateron and our cloud is encrypted in transit, and Google encrypts it at rest.</li>
-      <li>Your studio's cloud copy is protected by a private key that only your main computer holds. You can change it at any time in Settings → Team Access → Reset cloud sharing.</li>
+      <li>Your studio's cloud copy and the messages passed between your devices are also encrypted on your own devices, with keys only your devices hold, so neither we nor Google can read them. You can change the cloud copy's key at any time in Settings → Team Access → Reset cloud sharing.</li>
+      <li>Cloud backups are encrypted on your computer with your studio's recovery code (Settings → Backup → Show Recovery Code). Keep the code somewhere safe. If "Allow recovery through my email login" is on, a protected copy is kept on our server and released only after a successful email login; if you turn it off and lose the code, your backups cannot be opened by anyone, including us. Backups made before 7 December 2026 were not encrypted this way and are removed automatically within 30 days.</li>
       <li>Licences are digitally signed and tied to the computers they were activated on.</li>
       <li>Phones and Companion computers must be paired with a one-time code on your own network, and you can remove them at any time.</li>
       <li>Our servers keep daily backups and a 7-day history so data can be recovered after a mistake.</li>
-      <li>Between your own devices on your own private network, Ateron's traffic is not yet encrypted. Pair only devices you trust, and use Team Access on trusted networks.</li>
+      <li>Traffic between your own devices on your own network is encrypted, and each phone or Companion checks it is talking to your real main computer. Your main computer only accepts these connections from private networks.</li>
+      <li>Ateron's data stored on each of your computers and phones is not separately encrypted. Protect those devices with a password or passcode.</li>
     </ul>
     <p>If a breach affects your personal data, we will inform you and the Data Protection Board of India as the DPDP Act requires.</p>
   </section>
