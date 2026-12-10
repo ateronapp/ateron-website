@@ -57,7 +57,7 @@ new pages consistent with it.
   **Windows / Mac** switch on that picture (Mac visitors see Mac first).
 - Shown **smaller** than full width (max 760 px) and **enlarged a little
   (×1.2) on hover**, so pictures support the text instead of dominating.
-- Still needed: Mac screenshots (Mac session), phone-app screenshots.
+- Mac screenshots: done 2026-12-10 (Mac demo mode, same sample studio). Still needed: phone-app screenshots.
 
 ## Pages
 

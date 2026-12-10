@@ -36,7 +36,7 @@ once it's decided. Started 2026-12-10.
 | [ ] | 16 | Buy buttons | Razorpay account approval |
 | [ ] | 17 | Mac download button | Uploading the signed Mac installer (with the Mac session) |
 | [ ] | 18 | App Store / Google Play links | The phone app being published in the stores |
-| [ ] | 19 | Mac screenshots | The Mac session (message ready to paste) |
+| [x] | 19 | Mac screenshots | Done 2026-12-10 (Mac session, commit 6997c30); Windows/Mac switch live on the launch site |
 
 ## D. AMC — Ateron Mobile Client (the phone app) page
 
