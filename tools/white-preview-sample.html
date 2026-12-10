@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[WHITE PREVIEW] Ateron — every drive and every client, in one place</title>
+<meta name="description" content="Ateron catalogues every hard drive and tracks every client project for photographers and videographers. Windows and Mac. Try it free for 90 days.">
+<link rel="canonical" href="https://ateron.in/">
+<meta property="og:title" content="Ateron — every drive and every client, in one place">
+<meta property="og:description" content="Ateron catalogues every hard drive and tracks every client project for photographers and videographers. Windows and Mac. Try it free for 90 days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ateron.in/">
+<meta name="theme-color" content="#FBF9F6">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
+<meta property="og:image" content="https://ateron.in/assets/img/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+  .hero{ padding:88px 0 0; position:relative; }
+  .hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:46%; background:var(--paper-2); z-index:-1; }
+  .hero .top{ display:grid; grid-template-columns:1.25fr 1fr; gap:56px; align-items:end; }
+  .hero h1{ font-size:clamp(48px, 7vw, 88px); font-weight:600; line-height:0.98; letter-spacing:-0.05em; margin:0; }
+  .hero .sub{ font-size:20px; line-height:1.55; color:var(--ink-3); margin:0 0 28px; }
+  .hero .row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .hero .note{ margin-top:16px; font-size:14px; color:var(--ink-3); }
+  .hero .shot{ margin-top:64px; }
+  .hero-fade{ height:88px; }
+  @media (max-width: 900px){ .hero .top{ grid-template-columns:1fr; gap:24px; } }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .split h2{ font-size:clamp(32px, 4.2vw, 50px); line-height:1.08; margin:0 0 18px; }
+  .split p{ font-size:19px; color:var(--ink-3); margin:0 0 14px; }
+  .ticks{ list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px; }
+  .ticks li{ padding-left:30px; position:relative; color:var(--ink-2); font-size:17px; }
+  .ticks li::before{ content:''; position:absolute; left:2px; top:5px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
+  .section.dark .ticks li{ color:#D3DAE8; }
+  .section.dark .ticks li::before{ border-color:var(--amber); }
+  .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
+  .steps .card{ counter-increment:s; background:none; border:none; border-top:1px solid var(--line); border-radius:0; padding:22px 0 0; }
+  .steps .card::before{ content:counter(s); display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font-size:14px; font-weight:600; }
+  .stages{ display:flex; flex-wrap:wrap; gap:8px; counter-reset:st; }
+  .stage{ counter-increment:st; padding:10px 16px 10px 12px; border-radius:10px; background:var(--card); font-size:15px; font-weight:600; color:var(--ink-2); box-shadow:0 0 0 1px var(--line) inset; display:flex; gap:8px; align-items:center; }
+  .stage::before{ content:counter(st); width:22px; height:22px; border-radius:6px; background:var(--paper-2); color:var(--ink-3); font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .stage.done{ color:var(--ok); }
+  .stage.done::before{ content:'✓'; background:#E1F1E7; color:var(--ok); }
+  .stage.now{ color:#fff; background:var(--accent); box-shadow:none; }
+  .stage.now::before{ background:rgba(255,255,255,0.2); color:#fff; }
+  .split:has(.wide-shot){ grid-template-columns:0.8fr 1.4fr; gap:48px; }
+  .flist{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; column-gap:56px; }
+  .flist li{ display:grid; grid-template-columns:minmax(190px, 0.8fr) 1.4fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
+  .flist b{ font-weight:600; color:var(--ink); }
+  .flist span{ color:var(--ink-3); font-size:15.5px; }
+  .facts{ margin:0; display:grid; gap:0; border-top:1px solid #24304A; }
+  .facts div{ display:flex; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid #24304A; }
+  .facts dt{ color:#9DAAC2; }
+  .facts dd{ margin:0; color:#F4F7FC; font-weight:600; text-align:right; }
+  @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } .steps{ grid-template-columns:1fr; } .hero{ padding-top:64px; } .flist{ grid-template-columns:1fr; } .flist li{ grid-template-columns:1fr; gap:4px; } }
+</style><style>/* PREVIEW ONLY: white version */
+:root{ --paper:#FFFFFF; --paper-2:#F4F6F9; --line:#E3E7EE; --ink:#111827; --ink-2:#374151; --ink-3:#5B6474; --ink-4:#8A93A3; }
+.topbar{ background:#FFFFFF; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav wrap-wide" aria-label="Main">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png?v=2" width="38" height="38" alt="">Ateron</a>
+    <div class="nav-links"><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <a class="btn btn-primary btn-sm" href="/download/">Try free</a>
+      <details class="nav-menu"><summary>Menu</summary><div class="nav-drop"><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div></details>
+    </div>
+  </nav>
+</header>
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      
+      <div class="top">
+        <h1>Every drive.<br>Every client.</h1>
+        <div>
+          <p class="sub">Ateron keeps a catalogue of every hard drive you own and tracks every client’s project. You always know which drive a shoot is on and what’s left to deliver.</p>
+          <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
+          <div class="note">90-day free trial · Windows and Mac · no card needed</div>
+        </div>
+      </div>
+    </div>
+    <div class="shot wrap-wide"><figure class="appshot" tabindex="0"><img class="os-win" src="/assets/img/app-overview.png" width="1422" height="1040" alt="Ateron on Windows: the Overview screen with drive totals, drive status and recent activity (sample studio data) — Windows" decoding="async"></figure></div>
+    <div class="hero-fade"></div>
+  </section>
+
+  <section class="section alt" id="features">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>What Ateron does</h2><p>No more plugging in drive after drive to find last year’s wedding, or messaging the team to ask where an album stands.</p></div>
+      <ul class="flist"><li><b>Every drive, catalogued</b><span>Plug a drive in and Ateron reads its folders, sizes and file counts automatically. It never opens or copies your photos and videos.</span></li><li><b>Find any shoot in seconds</b><span>Search every folder on every drive at once, including drives sitting unplugged on the shelf.</span></li><li><b>Track every client</b><span>Selection link, HDD copy, edits, videos, album and delivery. See where each project stands at a glance.</span></li><li><b>Your team, on their phones</b><span>Assistants and editors update a project’s progress from the free phone app, in the studio or on location.</span></li><li><b>Know who changed what</b><span>The Team Log records every change your team makes: who, what, which client and when.</span></li><li><b>A second studio computer</b><span>Studio plans add a Companion computer that shows the same clients and drives as your main one.</span></li><li><b>Encrypted cloud backup</b><span>Ateron’s records are backed up online, locked with your studio’s own recovery code. Nobody else can read them, including us.</span></li><li><b>Private by design</b><span>An app passcode keeps staff out of settings, and everything shared between your devices is encrypted.</span></li></ul>
+      <p style="margin:36px 0 0"><a class="more" href="/features/">Explore all features</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>Find any shoot in seconds, even on unplugged drives.</h2><p>Type a client’s name and Ateron lists every folder that matches, on every drive, and tells you which drive to take off the shelf.</p></div>
+      <div class="shot"><figure class="appshot" tabindex="0"><img class="os-win" src="/assets/img/app-library.png" width="1422" height="1040" alt="Ateron Library: every folder on every drive, with drive, file count, size and date (sample data) — Windows" loading="lazy" decoding="async"></figure></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>From the first shoot to the final album.</h2><p>Photos, cinematic and traditional video, album. See each client’s progress stage by stage, and the whole studio at a glance.</p></div>
+      <div class="stages" aria-label="Example stages of a client project"><span class="stage done">Selection Link</span><span class="stage done">HDD Copy</span><span class="stage done">Edited Photos</span><span class="stage now">Cinematic Video</span><span class="stage ">Traditional Video</span><span class="stage ">Album Design</span><span class="stage ">Delivered</span></div>
+      <div class="shot" style="margin-top:48px"><figure class="appshot" tabindex="0"><img class="os-win" src="/assets/img/app-workflow.png" width="1422" height="1040" alt="Ateron Clients, Workflow tab: each client’s stages and progress (sample data) — Windows" loading="lazy" decoding="async"></figure></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide split">
+      <div>
+        
+        <h2>Your team updates progress from their phones.</h2>
+        <p>Assistants and editors use the free phone app to record what they’ve done, on the studio Wi-Fi or on location. Every change shows up in the Team Log on your computer, with who did it and when.</p>
+        <ul class="ticks"><li>Pairs with a one-time code shown on your computer</li><li>Works on the studio Wi-Fi and away from it</li><li>Remove a phone any time and it loses access at once</li></ul>
+      </div>
+      <div class="wide-shot"><figure class="appshot" tabindex="0"><img class="os-win" src="/assets/img/app-teamlog.png" width="1422" height="1040" alt="Ateron Team Log: who changed which client’s stage, from what to what, and when (sample data) — Windows" loading="lazy" decoding="async"></figure></div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap-wide split">
+      <div>
+        
+        <h2>Your work stays yours.</h2>
+        <p>Ateron reads folder names and sizes to build its catalogue. Your photos and videos never leave your drives.</p>
+        <ul class="ticks">
+          <li>Everything shared between your computers and phones is encrypted</li>
+          <li>Cloud backups are locked with your own recovery code. We can’t read them either</li>
+          <li>An app passcode or Windows Hello keeps settings away from staff</li>
+        </ul>
+        <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:var(--amber)">Read our Privacy Policy</a></p>
+      </div>
+      <dl class="facts">
+        <div><dt>Your photos and videos</dt><dd>Never uploaded, never opened</dd></div>
+        <div><dt>Between your devices</dt><dd>Encrypted</dd></div>
+        <div><dt>Cloud backup</dt><dd>Locked with your recovery code</dd></div>
+        <div><dt>Without internet</dt><dd>Everyday work carries on</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>Up and running in five minutes.</h2></div>
+      <div class="steps">
+        <div class="card"><h3>Install and plug in</h3><p>Install Ateron and connect your drives. Each one is catalogued automatically: folders, sizes and file counts.</p></div>
+        <div class="card"><h3>Add your clients</h3><p>Your shoot folders become client cards. Mark each stage as you go: selection, HDD copy, edits, videos, album, delivery.</p></div>
+        <div class="card"><h3>Bring in your team</h3><p>Your team pairs the free phone app and updates progress from anywhere. You see every change.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>Good to know.</h2></div>
+      <div class="faq"><details><summary>Does Ateron upload my photos or videos?</summary><p>No. Ateron only reads folder names, sizes and file counts so it can catalogue your drives. Your photos and videos never leave your drives.</p></details><details><summary>Do I need the internet?</summary><p>Not for everyday use — the catalogue, search and client tracking all work offline. Ateron checks your licence online every few days (it keeps working for 30 days without a connection), and the internet is needed for cloud backup and for the phone app when your team is away from the studio.</p></details><details><summary>Is my studio’s data safe?</summary><p>Yes. Traffic between your computers and phones is encrypted, and the copy your phones read from the cloud and your cloud backups are encrypted on your own computer with keys only your devices hold — neither we nor Google can read them. See our <a href="/privacy/">Privacy Policy</a>.</p></details><details><summary>What happens after the 90-day trial?</summary><p>If you don’t buy, Ateron switches to read-only: you can still look up every drive and client, but not change anything. Nothing is deleted. Buy any time to unlock it again.</p></details><details><summary>Which computers does it run on?</summary><p>Windows 10 or 11 (64-bit), and Macs with macOS 14 Sonoma or later. The phone app is for iPhone and Android.</p></details></div>
+      <p style="margin:32px 0 0"><a class="more" href="/faq/">All questions</a></p>
+    </div>
+  </section>
+
+  <section class="cta"><div class="wrap-wide">
+    <div><h2>Try Ateron free for 90 days.</h2><p>Every feature, no card needed. If you buy and change your mind, you get a full refund within 7 days.</p></div>
+    <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
+  </div></section>
+</main>
+<script>
+  (function(){
+    var root = document.documentElement, os = 'win';
+    try { os = localStorage.getItem('ateron-os') || (/Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'); } catch (e) {}
+    function set(v){ os = v; root.setAttribute('data-os', v);
+      document.querySelectorAll('.os-switch button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === v)); });
+      try { localStorage.setItem('ateron-os', v); } catch (e) {} }
+    document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.os-switch button'); if (b) set(b.getAttribute('data-os')); });
+    set(os);
+  })();
+</script>
+<footer class="site">
+  <div class="wrap-wide">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png?v=2" width="38" height="38" alt="">Ateron</a>
+        <p style="margin:12px 0 0; max-width:34ch">The drive catalogue and client tracker for photographers and videographers.</p>
+        <p class="tagline">Apex. Index. Access.</p>
+      </div>
+      <div><h4>Product</h4><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a></div>
+      <div><h4>Company</h4><a href="/contact/">Contact</a><a href="mailto:support@ateron.in">support@ateron.in</a></div>
+      <div><h4>Legal</h4><a href="/terms/">Terms of Sale</a><a href="/refund/">Refunds</a><a href="/privacy/">Privacy Policy</a></div>
+    </div>
+    <div class="fine"><span>Copyright © 2026 Ateron. All rights reserved.</span><span>Made in India</span></div>
+  </div>
+</footer>
+</body>
+</html>
