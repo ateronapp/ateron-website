@@ -107,6 +107,17 @@
     <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
   </div></section>
 </main>
+<script>
+  (function(){
+    var root = document.documentElement, os = 'win';
+    try { os = localStorage.getItem('ateron-os') || (/Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'); } catch (e) {}
+    function set(v){ os = v; root.setAttribute('data-os', v);
+      document.querySelectorAll('.os-switch button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === v)); });
+      try { localStorage.setItem('ateron-os', v); } catch (e) {} }
+    document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.os-switch button'); if (b) set(b.getAttribute('data-os')); });
+    set(os);
+  })();
+</script>
 <footer class="site">
   <div class="wrap-wide">
     <div class="cols">

@@ -175,7 +175,19 @@ footer.site .fine{ border-top:1px solid var(--line); padding-top:20px; display:f
   .cta .wrap-wide{ margin:0 18px; padding:40px 24px; }
 }
 
-/* real app screenshots */
-.appshot{ margin:0; }
-.appshot img{ display:block; width:100%; height:auto; border-radius:12px; background:#0B1020;
-  box-shadow:0 0 0 1px rgba(30,26,22,0.12), 0 40px 80px -30px rgba(40,25,10,0.45), 0 14px 28px -16px rgba(40,25,10,0.25); }
+/* real app screenshots: shown smaller, enlarge a little on hover / tap */
+.appshot{ margin:0 auto; max-width:760px; position:relative; outline:none; }
+.appshot img{ display:block; width:100%; height:auto; border-radius:12px; background:#0B1020; cursor:zoom-in;
+  box-shadow:0 0 0 1px rgba(30,26,22,0.12), 0 30px 60px -30px rgba(40,25,10,0.40), 0 10px 22px -14px rgba(40,25,10,0.22);
+  transition:transform 380ms cubic-bezier(.2,.7,.2,1), box-shadow 380ms; transform-origin:center; position:relative; }
+@media (hover: hover){
+  .appshot:hover img{ transform:scale(1.2); z-index:5; box-shadow:0 0 0 1px rgba(30,26,22,0.14), 0 50px 90px -30px rgba(40,25,10,0.5); }
+}
+.appshot:focus-visible img, .appshot:focus img{ transform:scale(1.12); z-index:5; }
+@media (max-width: 900px){ .appshot:focus img{ transform:none; } }
+.os-switch{ display:flex; gap:4px; width:max-content; margin:0 0 12px auto; padding:3px; border-radius:10px; background:var(--paper-2); border:1px solid var(--line); }
+.os-switch button{ font:600 13px/1 var(--sans); color:var(--ink-3); background:none; border:none; padding:7px 12px; border-radius:7px; cursor:pointer; }
+.os-switch button[aria-pressed="true"]{ background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(30,26,22,0.12); }
+.os-mac{ display:none !important; }
+html[data-os="mac"] .appshot:has(.os-mac) .os-win{ display:none !important; }
+html[data-os="mac"] .appshot .os-mac{ display:block !important; }

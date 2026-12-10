@@ -39,6 +39,17 @@
     <section><h2>Cancelling</h2><p><mark class="fill">[One-time purchases: there is nothing to cancel — you are never charged again. Yearly plans: cancel any time before your renewal date by emailing us; you keep access until the end of the period you paid for.]</mark></p></section>
     <section><h2>Questions</h2><p>Email <a href="mailto:support@ateron.in">support@ateron.in</a>. See also our <a href="/terms/">Terms of Sale</a>.</p></section></article></div>
 </main>
+<script>
+  (function(){
+    var root = document.documentElement, os = 'win';
+    try { os = localStorage.getItem('ateron-os') || (/Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'); } catch (e) {}
+    function set(v){ os = v; root.setAttribute('data-os', v);
+      document.querySelectorAll('.os-switch button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === v)); });
+      try { localStorage.setItem('ateron-os', v); } catch (e) {} }
+    document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.os-switch button'); if (b) set(b.getAttribute('data-os')); });
+    set(os);
+  })();
+</script>
 <footer class="site">
   <div class="wrap-wide">
     <div class="cols">

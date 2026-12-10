@@ -89,6 +89,17 @@ ${extraHead}</head>
 <main>
 ${body.replace(/<span class="eyebrow"[^>]*>[\s\S]*?<\/span>/g, '')}
 </main>
+<script>
+  (function(){
+    var root = document.documentElement, os = 'win';
+    try { os = localStorage.getItem('ateron-os') || (/Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'); } catch (e) {}
+    function set(v){ os = v; root.setAttribute('data-os', v);
+      document.querySelectorAll('.os-switch button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === v)); });
+      try { localStorage.setItem('ateron-os', v); } catch (e) {} }
+    document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.os-switch button'); if (b) set(b.getAttribute('data-os')); });
+    set(os);
+  })();
+</script>
 <footer class="site">
   <div class="wrap-wide">
     <div class="cols">
@@ -152,7 +163,19 @@ const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<details><
 // Taken from a Debug build in demo mode (Services/DemoMode.cs) with the
 // made-up "Lumen Frames Studio" sample data (Ateron.Tests/DemoDataSeeder.cs).
 // To retake: rebuild the sample data, run the app with ATERON_DEMO_DIR, capture.
-const SHOT = (file, alt, eager = false) => `<figure class="appshot"><img src="/assets/img/${file}" width="1422" height="1040" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async"></figure>`;
+// Each picture: the Windows screenshot (assets/img/app-<name>.png) and, when
+// it exists, the Mac one (assets/img/mac-<name>.png) behind a Windows/Mac switch.
+// Shown smaller; it enlarges a little on hover (or tap on a phone).
+const IMG_DIR = path.join(ROOT, 'assets', 'img');
+const hasMac = (name) => fs.existsSync(path.join(IMG_DIR, `mac-${name}.png`));
+const SHOT = (file, alt, eager = false) => {
+  const name = file.replace(/^app-/, '').replace(/\.png$/, '');
+  const lazy = eager ? '' : ' loading="lazy"';
+  const win = `<img class="os-win" src="/assets/img/app-${name}.png" width="1422" height="1040" alt="${alt} — Windows"${lazy} decoding="async">`;
+  if (!hasMac(name)) return `<figure class="appshot" tabindex="0">${win}</figure>`;
+  const mac = `<img class="os-mac" src="/assets/img/mac-${name}.png" alt="${alt} — Mac"${lazy} decoding="async">`;
+  return `<figure class="appshot" tabindex="0"><div class="os-switch" role="group" aria-label="Show the app on"><button type="button" data-os="win">Windows</button><button type="button" data-os="mac">Mac</button></div>${win}${mac}</figure>`;
+};
 const OVERVIEW = SHOT('app-overview.png', 'Ateron on Windows: the Overview screen with drive totals, drive status and recent activity (sample studio data)', true);
 const LIBRARY = SHOT('app-library.png', 'Ateron Library: every folder on every drive, with drive, file count, size and date (sample data)');
 const CLIENTS = SHOT('app-workflow.png', 'Ateron Clients, Workflow tab: each client\u2019s stages and progress (sample data)');

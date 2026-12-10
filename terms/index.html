@@ -45,6 +45,17 @@
     <section><h2>10. No warranty and our liability</h2><p>Ateron is provided "as is". To the fullest extent the law allows, we are not liable for indirect or consequential losses, and our total liability for any claim is limited to what you paid for your licence in the 12 months before the claim. Nothing here limits rights you have under the Consumer Protection Act, 2019 that cannot be limited.</p></section>
     <section><h2>11. Law and disputes</h2><p>These terms are governed by the laws of India. Disputes go to the courts of <mark class="fill">[City]</mark>. Please contact us first — most problems are solved quickly by email.</p></section></article></div>
 </main>
+<script>
+  (function(){
+    var root = document.documentElement, os = 'win';
+    try { os = localStorage.getItem('ateron-os') || (/Mac/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'win'); } catch (e) {}
+    function set(v){ os = v; root.setAttribute('data-os', v);
+      document.querySelectorAll('.os-switch button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === v)); });
+      try { localStorage.setItem('ateron-os', v); } catch (e) {} }
+    document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.os-switch button'); if (b) set(b.getAttribute('data-os')); });
+    set(os);
+  })();
+</script>
 <footer class="site">
   <div class="wrap-wide">
     <div class="cols">
