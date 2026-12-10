@@ -2,122 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pricing — Ateron</title>
-<meta name="description" content="Ateron plans and prices. Try every feature free for 90 days.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%82%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Ateron plans for single photographers and studios. Try every feature free for 90 days; full refund within 7 days.">
+<link rel="canonical" href="https://ateron.in/pricing/">
+<meta property="og:title" content="Pricing — Ateron">
+<meta property="og:description" content="Ateron plans for single photographers and studios. Try every feature free for 90 days; full refund within 7 days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ateron.in/pricing/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237B6CF0'/%3E%3Cstop offset='1' stop-color='%234A3BC4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/mockups.css">
 <style>
-  :root{
-    --bg-0:#0A0714;
-    --ink:#F7F3FF;
-    --ink-dim:#C6BEDD;
-    --ink-faint:#8B84AC;
-    --accent:#B57BFA;
-    --teal:#4BE0C8;
-    --rule:rgba(255,255,255,0.12);
-    --panel:rgba(30,22,54,0.55);
-    --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-body:'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
-    --font-mono:'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
-    color-scheme:dark;
-  }
-  *{ box-sizing:border-box; }
-  body{
-    margin:0; background-color:var(--bg-0); color:var(--ink-dim);
-    font:16px/1.7 var(--font-body);
-    padding:48px 20px 64px;
-  }
-  main{ max-width:72ch; margin:0 auto; display:grid; gap:28px; }
-  a{ color:var(--accent); }
-  a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:2px; }
-  h1,h2{ font-family:var(--font-display); color:var(--ink); text-wrap:balance; margin:0; line-height:1.2; }
-  h1{ font-size:clamp(2rem, 5vw, 2.8rem); font-weight:650; }
-  h2{ font-size:1.35rem; font-weight:650; margin-bottom:10px; }
-  p, ul{ margin:0 0 10px; }
-  ul{ padding-left:1.2em; }
-  li{ margin-bottom:5px; }
-  strong{ color:var(--ink); font-weight:600; }
-  .back{ font-family:var(--font-mono); font-size:13px; letter-spacing:0.08em; text-decoration:none; color:var(--ink-faint); }
-  .back:hover{ color:var(--ink); }
-  .eyebrow{ font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--teal); }
-  .meta{ font-size:0.93rem; color:var(--ink-faint); }
-  .lead{ font-size:1.05rem; color:var(--ink); }
-  section{ border-top:1px solid var(--rule); padding-top:24px; }
-  .toc{ columns:2 16rem; column-gap:28px; padding-left:1.3em; margin:0; font-size:0.95rem; }
-  .table-wrap{ overflow-x:auto; border:1px solid var(--rule); border-radius:12px; background:var(--panel); }
-  table{ border-collapse:collapse; width:100%; min-width:660px; font-size:0.9rem; }
-  th, td{ text-align:left; vertical-align:top; padding:11px 12px; border-bottom:1px solid var(--rule); }
-  tr:last-child td{ border-bottom:none; }
-  th{ font-family:var(--font-mono); font-weight:500; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); }
-  td:first-child{ color:var(--ink); font-weight:600; }
-  .small{ font-size:0.9rem; color:var(--ink-faint); }
-  footer{ max-width:72ch; margin:48px auto 0; padding-top:20px; border-top:1px solid var(--rule);
-          display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:13px; color:var(--ink-faint); }
-  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
-  mark.fill{ background:rgba(250,204,21,0.18); color:#FDE68A; border:1px dashed rgba(250,204,21,0.6); border-radius:4px; padding:0 4px; }
-  .plans{ display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(15rem, 1fr)); }
-  .plan{ border:1px solid var(--rule); border-radius:14px; background:var(--panel); padding:20px; display:grid; gap:8px; align-content:start; }
-  .plan h3{ font-family:var(--font-display); color:var(--ink); font-size:1.25rem; margin:0; }
-  .price{ font-family:var(--font-display); font-size:1.8rem; color:var(--ink); }
-  .plan ul{ margin:0; }
-</style>
-</head>
+  .plans{ display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; align-items:stretch; }
+  .plan{ border-radius:var(--radius); padding:32px 26px; background:var(--tile); display:flex; flex-direction:column; gap:8px; }
+  .plan.best{ background:#fff; box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(91,75,219,0.45); }
+  .plan h3{ font-size:24px; font-weight:600; letter-spacing:-0.02em; }
+  .plan .price{ font-size:40px; font-weight:700; letter-spacing:-0.04em; color:var(--ink); line-height:1.1; margin-top:6px; }
+  .plan .per{ font-size:14px; color:var(--ink-3); }
+  .plan ul{ list-style:none; padding:0; margin:18px 0 22px; display:grid; gap:10px; font-size:15px; color:var(--ink-2); }
+  .plan li{ padding-left:24px; position:relative; }
+  .plan li::before{ content:''; position:absolute; left:2px; top:6px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
+  .plan li.no{ color:var(--ink-4); }
+  .plan li.no::before{ border:none; width:10px; height:2px; background:var(--ink-4); transform:none; top:10px; }
+  .plan .btn{ margin-top:auto; }
+  .ribbon{ align-self:flex-start; font-size:12px; font-weight:600; color:var(--accent); }
+  @media (max-width: 1000px){ .plans{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 600px){ .plans{ grid-template-columns:1fr; } }
+</style></head>
 <body>
-<main>
-  <header style="display:grid; gap:12px;">
-    <a class="back" href="/">← ATERON</a>
-    <div class="eyebrow">Pricing</div>
-    <h1>Pricing</h1>
-
-    <p class="lead">Try every feature free for 90 days. Buy when you're ready — full refund within 7 days.</p>
-  </header>
-
-  <section>
-    <div class="plans">
-      <div class="plan">
-        <h3><mark class="fill">[Plan 1 name, e.g. Solo]</mark></h3>
-        <div class="price"><mark class="fill">₹ [price]</mark></div>
-        <div class="small"><mark class="fill">[one-time / per year]</mark> · <mark class="fill">[incl./excl.]</mark> GST</div>
-        <ul>
-          <li><mark class="fill">[1] computer</mark></li>
-          <li>Every Ateron feature: drive catalogue, client workflows, Library, Team Log, App Lock</li>
-          <li>Free phone app for your team</li>
-          <li>Cloud Backup, encrypted with your own recovery code</li>
-          <li>Email support</li>
-        </ul>
-      </div>
-      <div class="plan">
-        <h3><mark class="fill">[Plan 2 name, e.g. Studio]</mark></h3>
-        <div class="price"><mark class="fill">₹ [price]</mark></div>
-        <div class="small"><mark class="fill">[one-time / per year]</mark> · <mark class="fill">[incl./excl.]</mark> GST</div>
-        <ul>
-          <li><mark class="fill">[2] computers: a Main and a Companion</mark></li>
-          <li>Every Ateron feature: drive catalogue, client workflows, Library, Team Log, App Lock</li>
-          <li>Free phone app for your team</li>
-          <li>Cloud Backup, encrypted with your own recovery code</li>
-          <li>Email support</li>
-        </ul>
-      </div>
+<header class="topbar">
+  <nav class="nav wrap-wide" aria-label="Main">
+    <a class="brand" href="/"><span class="brand-mark">A</span>Ateron</a>
+    <div class="nav-links"><a href="/features/">Features</a><a href="/pricing/" aria-current="page">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <a class="btn btn-primary btn-sm" href="/download/">Try free</a>
+      <details class="nav-menu"><summary>Menu</summary><div class="nav-drop"><a href="/features/">Features</a><a href="/pricing/" aria-current="page">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></div></details>
     </div>
-    <p class="small" style="margin-top:14px"><mark class="fill">[Buy buttons will go here once the Razorpay payment pages exist]</mark></p>
-  </section>
+  </nav>
+</header>
+<main>
 
-  <section>
-    <h2>Good to know</h2>
-    <ul>
-      <li>Works on Windows and Mac; the phone app is free for iPhone and Android.</li>
-      <li>Payment by UPI, card, net banking or wallet through Razorpay.</li>
-      <li>Your licence arrives by email within minutes — see <a href="/terms/">Terms of Sale</a>.</li>
-      <li>Not happy? <a href="/refund/">Full refund within 7 days</a>.</li>
-    </ul>
+  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing.<br><span class="grad">Made for Indian studios.</span></h1><p>Try every feature free for 90 days. Buy when you’re ready — and if it isn’t right, get a full refund within 7 days.</p></header>
+  <section class="section" style="padding-top:0">
+    <div class="wrap-wide">
+      <div class="plans">
+        <div class="plan"><h3>Free trial</h3><div class="price">₹0</div><div class="per">90 days, every feature</div><ul><li>Everything in Studio Plus</li><li>No card needed</li><li>Read-only after the trial — nothing is deleted</li></ul><a class="btn btn-ghost" href="/download/">Download free</a></div>
+        <div class="plan"><h3><mark class="fill">Solo</mark></h3><div class="price"><mark class="fill">₹ —</mark></div><div class="per"><mark class="fill">[one-time] · [incl./+ GST]</mark></div><ul><li>1 computer</li><li>Drive catalogue and search</li><li>Client workflow tracking</li><li>Local backups</li><li class="no">Phone app for your team</li><li class="no">Cloud backup</li></ul><a class="btn btn-ghost" href="#">Buy Solo</a></div>
+        <div class="plan best"><span class="ribbon">Most popular</span><h3><mark class="fill">Studio</mark></h3><div class="price"><mark class="fill">₹ —</mark></div><div class="per"><mark class="fill">[first year, then ₹ —/year]</mark></div><ul><li>2 computers (Main + Companion)</li><li>Everything in Solo</li><li>Phone app for <mark class="fill">[5]</mark> team members</li><li>Team Log</li><li>Encrypted cloud backup</li><li>Email and WhatsApp support</li></ul><a class="btn btn-primary" href="#">Buy Studio</a></div>
+        <div class="plan"><h3><mark class="fill">Studio Plus</mark></h3><div class="price"><mark class="fill">₹ —</mark></div><div class="per"><mark class="fill">[first year, then ₹ —/year]</mark></div><ul><li><mark class="fill">[4]</mark> computers</li><li>Everything in Studio</li><li>Phone app for <mark class="fill">[15]</mark> team members</li><li>Priority support and setup help</li></ul><a class="btn btn-ghost" href="#">Buy Studio Plus</a></div>
+      </div>
+      <p class="small" style="text-align:center; margin:28px auto 0; max-width:640px">Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay. Your licence arrives by email within minutes — see our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. <mark class="fill">[Buy buttons link to Razorpay once the account is approved]</mark></p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head"><h2>About buying.</h2></div>
+      <div class="faq"><details><summary>Can I get a refund?</summary><p>Yes — a full refund within 7 days of buying, no questions asked. See our <a href="/refund/">Refund Policy</a>.</p></details><details><summary>How do I pay?</summary><p>Securely through Razorpay with UPI, cards, net banking or wallets. Your licence arrives by email within minutes.</p></details><details><summary>What happens after the 90-day trial?</summary><p>If you don’t buy, Ateron switches to read-only: you can still look up every drive and client, but not change anything. Nothing is deleted. Buy any time to unlock it again.</p></details><details><summary>I’m getting a new computer. What do I do?</summary><p>Install Ateron on the new computer and log in with the email you bought it with. If you use cloud backup, Ateron offers to bring all your data back — you’ll need your recovery code, or confirm by email if email recovery is on.</p></details></div>
+    </div>
   </section>
 </main>
-<footer>
-  <div>© 2026 ATERON — ateron.in</div>
-  <div><a href="/">Home</a> · <a href="/pricing/">Pricing</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></div>
+<footer class="site">
+  <div class="wrap-wide">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark">A</span>Ateron</a>
+        <p style="margin:12px 0 0; max-width:34ch">The drive catalogue and client tracker for photographers and videographers.</p>
+      </div>
+      <div><h4>Product</h4><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a></div>
+      <div><h4>Company</h4><a href="/contact/">Contact</a><a href="mailto:support@ateron.in">support@ateron.in</a></div>
+      <div><h4>Legal</h4><a href="/terms/">Terms of Sale</a><a href="/refund/">Refunds</a><a href="/privacy/">Privacy Policy</a></div>
+    </div>
+    <div class="fine"><span>Copyright © 2026 Ateron. All rights reserved.</span><span>Made in India</span></div>
+  </div>
 </footer>
 </body>
 </html>

@@ -1,0 +1,79 @@
+/* Product pictures drawn in HTML/CSS (sharp at any size, light pages).
+   They show the real Ateron screens (Overview, Clients, Library, phone app)
+   with sample data. */
+.shot{ position:relative; margin:0 auto; }
+.appwin{ width:100%; max-width:980px; margin:0 auto; border-radius:14px; overflow:hidden; background:#fff; text-align:left;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.08), 0 30px 80px -20px rgba(0,0,0,0.28), 0 12px 24px -12px rgba(0,0,0,0.12);
+  font:13px/1.4 var(--font); letter-spacing:-0.01em; color:#1D1D1F; }
+.aw-bar{ height:38px; display:flex; align-items:center; gap:8px; padding:0 14px; background:#F6F6F8; border-bottom:1px solid #E5E5EA; }
+.aw-dot{ width:12px; height:12px; border-radius:50%; background:#E0E0E5; }
+.aw-dot:nth-child(1){ background:#FF5F57; } .aw-dot:nth-child(2){ background:#FEBC2E; } .aw-dot:nth-child(3){ background:#28C840; }
+.aw-title{ margin:0 auto; font-size:12.5px; font-weight:600; color:#6E6E73; transform:translateX(-27px); }
+.aw-body{ display:grid; grid-template-columns:190px 1fr; min-height:300px; }
+.aw-side{ background:#F6F6F8; border-right:1px solid #ECECEF; padding:14px 10px; display:flex; flex-direction:column; gap:2px; }
+.aw-side .it{ display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; color:#3A3A3C; font-size:13px; }
+.aw-side .it i{ width:14px; height:14px; border-radius:4px; background:#D9D9DE; flex:none; }
+.aw-side .it.on{ background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.06); font-weight:600; color:#1D1D1F; }
+.aw-side .it.on i{ background:var(--accent); }
+.aw-side .sp{ flex:1; }
+.aw-main{ padding:22px 24px; display:grid; gap:16px; align-content:start; background:#fff; }
+.aw-h{ font-size:22px; font-weight:700; letter-spacing:-0.02em; }
+.aw-stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+.aw-stat{ border:1px solid #ECECEF; border-radius:12px; padding:12px 14px; }
+.aw-stat .k{ font-size:10.5px; font-weight:600; color:#86868B; letter-spacing:0.04em; }
+.aw-stat .v{ font-size:22px; font-weight:700; letter-spacing:-0.02em; margin-top:4px; }
+.aw-stat .v small{ font-size:12px; font-weight:500; color:#86868B; margin-left:3px; }
+.aw-stat .ok{ font-size:12px; font-weight:600; color:var(--ok); margin-top:6px; }
+.aw-cols{ display:grid; grid-template-columns:1.35fr 1fr; gap:12px; }
+.aw-panel{ border:1px solid #ECECEF; border-radius:12px; padding:12px 14px; }
+.aw-panel .k{ font-size:10.5px; font-weight:600; color:#86868B; letter-spacing:0.04em; margin-bottom:8px; }
+.drv{ display:grid; grid-template-columns:auto 1fr auto; gap:4px 10px; align-items:center; padding:7px 0; border-top:1px solid #F2F2F5; }
+.drv:first-of-type{ border-top:none; }
+.drv .led{ width:8px; height:8px; border-radius:50%; background:#C7C7CC; }
+.drv .led.on{ background:#30D158; }
+.drv .n{ font-weight:600; font-size:12.5px; }
+.drv .s{ font-size:11.5px; color:#86868B; }
+.drv .bar{ grid-column:2 / 4; height:5px; border-radius:3px; background:#EFEFF2; overflow:hidden; }
+.drv .bar b{ display:block; height:100%; border-radius:3px; background:var(--accent); }
+.act{ display:flex; gap:10px; padding:7px 0; border-top:1px solid #F2F2F5; font-size:12px; color:#3A3A3C; }
+.act:first-of-type{ border-top:none; }
+.act time{ color:#86868B; flex:none; width:44px; }
+
+/* clients table */
+.cl-row{ display:grid; grid-template-columns:1.3fr repeat(5, 1fr); gap:8px; align-items:center; padding:10px 4px; border-top:1px solid #F2F2F5; font-size:12px; }
+.cl-row.h{ border-top:none; font-size:10.5px; font-weight:600; color:#86868B; letter-spacing:0.03em; }
+.cl-row .nm{ font-weight:600; font-size:12.5px; }
+.st{ display:inline-block; padding:3px 8px; border-radius:980px; font-size:11px; font-weight:600; white-space:nowrap; }
+.st.done{ background:#E3F6EA; color:#1A7F4B; }
+.st.wip{ background:#FFF1D6; color:#9A6100; }
+.st.todo{ background:#F2F2F5; color:#86868B; }
+
+/* library search */
+.lib-search{ display:flex; align-items:center; gap:10px; border:1px solid #DADADF; border-radius:10px; padding:9px 12px; font-size:13px; }
+.lib-search::before{ content:''; width:11px; height:11px; border:1.8px solid #86868B; border-radius:50%; }
+.lib-hit{ display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:10px 2px; border-top:1px solid #F2F2F5; font-size:12.5px; }
+.lib-hit .f{ width:28px; height:22px; border-radius:5px; background:linear-gradient(180deg, #8FB8FF, #5C8DF0); position:relative; }
+.lib-hit .f::before{ content:''; position:absolute; left:3px; top:-3px; width:11px; height:5px; border-radius:2px 2px 0 0; background:#8FB8FF; }
+.lib-hit .p{ color:#86868B; font-size:11.5px; }
+.lib-hit mark{ background:rgba(91,75,219,0.14); color:inherit; border-radius:3px; padding:0 2px; }
+.pill-off{ font-size:11px; font-weight:600; color:#86868B; background:#F2F2F5; padding:3px 8px; border-radius:980px; }
+.pill-on{ font-size:11px; font-weight:600; color:#1A7F4B; background:#E3F6EA; padding:3px 8px; border-radius:980px; }
+
+/* phone */
+.phone{ width:280px; margin:0 auto; border-radius:46px; padding:12px; background:#1D1D1F;
+  box-shadow:0 0 0 2px #3A3A3C inset, 0 40px 80px -30px rgba(0,0,0,0.45); }
+.phone .scr{ border-radius:36px; background:#F2F2F7; overflow:hidden; min-height:540px; padding:14px 14px 18px; font:13px/1.35 var(--font); letter-spacing:-0.01em; color:#1D1D1F; }
+.phone .isl{ width:92px; height:26px; border-radius:20px; background:#000; margin:0 auto 14px; }
+.phone .ttl{ font-size:26px; font-weight:700; letter-spacing:-0.02em; margin:4px 4px 12px; }
+.phone .row{ background:#fff; border-radius:14px; padding:12px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.phone .row b{ font-weight:600; font-size:14px; }
+.phone .row span{ display:block; color:#8E8E93; font-size:11.5px; margin-top:2px; font-weight:400; }
+
+@media (max-width: 760px){
+  .aw-body{ grid-template-columns:1fr; }
+  .aw-side{ display:none; }
+  .aw-stats{ grid-template-columns:1fr 1fr; }
+  .aw-cols{ grid-template-columns:1fr; }
+  .cl-row{ grid-template-columns:1.4fr 1fr 1fr; }
+  .cl-row > :nth-child(n+4){ display:none; }
+}
