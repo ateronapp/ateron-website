@@ -72,7 +72,7 @@ function shell({ route, title, description, body, extraHead = '', noindex = fals
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" href="${FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 ${extraHead}</head>
 <body>
@@ -87,7 +87,7 @@ ${extraHead}</head>
   </nav>
 </header>
 <main>
-${body}
+${body.replace(/<span class="eyebrow"[^>]*>[\s\S]*?<\/span>/g, '')}
 </main>
 <footer class="site">
   <div class="wrap-wide">
@@ -164,7 +164,7 @@ const homeStyle = `<style>
   .hero{ padding:88px 0 0; position:relative; }
   .hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:46%; background:var(--paper-2); z-index:-1; }
   .hero .top{ display:grid; grid-template-columns:1.25fr 1fr; gap:56px; align-items:end; }
-  .hero h1{ font-size:clamp(50px, 7.4vw, 92px); line-height:0.98; letter-spacing:-0.03em; margin:0; }
+  .hero h1{ font-size:clamp(48px, 7vw, 88px); font-weight:600; line-height:0.98; letter-spacing:-0.05em; margin:0; }
   .hero .sub{ font-size:20px; line-height:1.55; color:var(--ink-3); margin:0 0 28px; }
   .hero .row{ display:flex; gap:12px; flex-wrap:wrap; }
   .hero .note{ margin-top:16px; font-size:14px; color:var(--ink-3); }
@@ -180,8 +180,8 @@ const homeStyle = `<style>
   .section.dark .ticks li{ color:#D2D2D7; }
   .section.dark .ticks li::before{ border-color:var(--amber); }
   .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
-  .steps .card{ counter-increment:s; }
-  .steps .card::before{ content:counter(s, decimal-leading-zero); display:block; font-family:var(--serif); font-style:italic; font-size:44px; color:var(--accent); line-height:1; }
+  .steps .card{ counter-increment:s; background:none; border:none; border-top:1px solid var(--line); border-radius:0; padding:22px 0 0; }
+  .steps .card::before{ content:counter(s); display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font-size:14px; font-weight:600; }
   .stages{ display:flex; flex-wrap:wrap; gap:8px; counter-reset:st; }
   .stage{ counter-increment:st; padding:10px 16px 10px 12px; border-radius:10px; background:var(--card); font-size:15px; font-weight:600; color:var(--ink-2); box-shadow:0 0 0 1px var(--line) inset; display:flex; gap:8px; align-items:center; }
   .stage::before{ content:counter(st); width:22px; height:22px; border-radius:6px; background:var(--paper-2); color:var(--ink-3); font-size:12px; display:flex; align-items:center; justify-content:center; }
@@ -189,7 +189,16 @@ const homeStyle = `<style>
   .stage.done::before{ content:'✓'; background:#E1F1E7; color:var(--ok); }
   .stage.now{ color:#fff; background:var(--accent); box-shadow:none; }
   .stage.now::before{ background:rgba(255,255,255,0.2); color:#fff; }
-  @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } .steps{ grid-template-columns:1fr; } .hero{ padding-top:64px; } }
+  .split:has(.wide-shot){ grid-template-columns:0.8fr 1.4fr; gap:48px; }
+  .flist{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; column-gap:56px; }
+  .flist li{ display:grid; grid-template-columns:minmax(190px, 0.8fr) 1.4fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
+  .flist b{ font-weight:600; color:var(--ink); }
+  .flist span{ color:var(--ink-3); font-size:15.5px; }
+  .facts{ margin:0; display:grid; gap:0; border-top:1px solid #3A322B; }
+  .facts div{ display:flex; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid #3A322B; }
+  .facts dt{ color:#B7AC9F; }
+  .facts dd{ margin:0; color:#F6F0E7; font-weight:600; text-align:right; }
+  @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } .steps{ grid-template-columns:1fr; } .hero{ padding-top:64px; } .flist{ grid-template-columns:1fr; } .flist li{ grid-template-columns:1fr; gap:4px; } }
 </style>`;
 
 write('/', shell({
@@ -202,7 +211,7 @@ write('/', shell({
     <div class="wrap">
       <span class="eyebrow">For photographers and videographers</span>
       <div class="top">
-        <h1>Every drive.<br><span class="grad">Every client.</span></h1>
+        <h1>Every drive.<br>Every client.</h1>
         <div>
           <p class="sub">Ateron keeps a catalogue of every hard drive you own and tracks every client’s project. You always know which drive a shoot is on and what’s left to deliver.</p>
           <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
@@ -216,8 +225,8 @@ write('/', shell({
 
   <section class="section alt" id="features">
     <div class="wrap-wide">
-      <div class="section-head"><h2>Your studio’s memory, organised.</h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
-      <div class="grid-4">${featureCards(FEATURES)}</div>
+      <div class="section-head"><h2>What Ateron does</h2><p>No more plugging in drive after drive to find last year’s wedding, or messaging the team to ask where an album stands.</p></div>
+      <ul class="flist">${FEATURES.map(([, h, p]) => `<li><b>${h}</b><span>${p}</span></li>`).join('')}</ul>
       <p style="margin:36px 0 0"><a class="more" href="/features/">Explore all features</a></p>
     </div>
   </section>
@@ -245,7 +254,7 @@ write('/', shell({
         <p>Assistants and editors use the free phone app to record what they\u2019ve done, on the studio Wi-Fi or on location. Every change shows up in the Team Log on your computer, with who did it and when.</p>
         <ul class="ticks"><li>Pairs with a one-time code shown on your computer</li><li>Works on the studio Wi-Fi and away from it</li><li>Remove a phone any time and it loses access at once</li></ul>
       </div>
-      <div>${TEAMLOG}</div>
+      <div class="wide-shot">${TEAMLOG}</div>
     </div>
   </section>
 
@@ -262,12 +271,12 @@ write('/', shell({
         </ul>
         <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:var(--amber)">Read our Privacy Policy</a></p>
       </div>
-      <div class="grid-2">
-        <div class="card">${icon('eye')}<h3>Never opens your files</h3><p>Catalogues. Never copies.</p></div>
-        <div class="card">${icon('lock')}<h3>Encrypted</h3><p>Between devices and in the cloud.</p></div>
-        <div class="card">${icon('cloud')}<h3>Backed up</h3><p>Restore on a new computer.</p></div>
-        <div class="card">${icon('wifi')}<h3>Works offline</h3><p>Online only when it needs to be.</p></div>
-      </div>
+      <dl class="facts">
+        <div><dt>Your photos and videos</dt><dd>Never uploaded, never opened</dd></div>
+        <div><dt>Between your devices</dt><dd>Encrypted</dd></div>
+        <div><dt>Cloud backup</dt><dd>Locked with your recovery code</dd></div>
+        <div><dt>Without internet</dt><dd>Everyday work carries on</dd></div>
+      </dl>
     </div>
   </section>
 
