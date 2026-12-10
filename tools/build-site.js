@@ -69,7 +69,12 @@ function shell({ route, title, description, body, extraHead = '', noindex = fals
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 <meta name="theme-color" content="#FBF9F6">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" href="${FAVICON}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:image" content="${SITE}/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -78,7 +83,7 @@ ${extraHead}</head>
 <body>
 <header class="topbar">
   <nav class="nav wrap-wide" aria-label="Main">
-    <a class="brand" href="/"><span class="brand-mark">A</span>Ateron</a>
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="32" height="32" alt="">Ateron</a>
     <div class="nav-links">${links}</div>
     <div style="display:flex; gap:14px; align-items:center;">
       <a class="btn btn-primary btn-sm" href="/download/">Try free</a>
@@ -104,8 +109,9 @@ ${body.replace(/<span class="eyebrow"[^>]*>[\s\S]*?<\/span>/g, '')}
   <div class="wrap-wide">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><span class="brand-mark">A</span>Ateron</a>
+        <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="32" height="32" alt="">Ateron</a>
         <p style="margin:12px 0 0; max-width:34ch">The drive catalogue and client tracker for photographers and videographers.</p>
+        <p class="tagline">Apex. Index. Access.</p>
       </div>
       <div><h4>Product</h4><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a></div>
       <div><h4>Company</h4><a href="/contact/">Contact</a><a href="mailto:${EMAIL}">${EMAIL}</a></div>
@@ -200,7 +206,7 @@ const homeStyle = `<style>
   .ticks{ list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px; }
   .ticks li{ padding-left:30px; position:relative; color:var(--ink-2); font-size:17px; }
   .ticks li::before{ content:''; position:absolute; left:2px; top:5px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
-  .section.dark .ticks li{ color:#D2D2D7; }
+  .section.dark .ticks li{ color:#D3DAE8; }
   .section.dark .ticks li::before{ border-color:var(--amber); }
   .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
   .steps .card{ counter-increment:s; background:none; border:none; border-top:1px solid var(--line); border-radius:0; padding:22px 0 0; }
@@ -217,10 +223,10 @@ const homeStyle = `<style>
   .flist li{ display:grid; grid-template-columns:minmax(190px, 0.8fr) 1.4fr; gap:20px; padding:20px 0; border-top:1px solid var(--line); }
   .flist b{ font-weight:600; color:var(--ink); }
   .flist span{ color:var(--ink-3); font-size:15.5px; }
-  .facts{ margin:0; display:grid; gap:0; border-top:1px solid #3A322B; }
-  .facts div{ display:flex; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid #3A322B; }
-  .facts dt{ color:#B7AC9F; }
-  .facts dd{ margin:0; color:#F6F0E7; font-weight:600; text-align:right; }
+  .facts{ margin:0; display:grid; gap:0; border-top:1px solid #24304A; }
+  .facts div{ display:flex; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid #24304A; }
+  .facts dt{ color:#9DAAC2; }
+  .facts dd{ margin:0; color:#F4F7FC; font-weight:600; text-align:right; }
   @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } .steps{ grid-template-columns:1fr; } .hero{ padding-top:64px; } .flist{ grid-template-columns:1fr; } .flist li{ grid-template-columns:1fr; gap:4px; } }
 </style>`;
 
@@ -439,7 +445,7 @@ ${ctaBand('Questions before you install?', 'Read the <a href="/faq/">FAQ</a> or 
 const priceStyle = `<style>
   .plans{ display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; align-items:stretch; }
   .plan{ border-radius:var(--radius); padding:32px 26px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
-  .plan.best{ background:var(--card); box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(79,63,209,0.45); }
+  .plan.best{ background:var(--card); box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(10,100,246,0.40); }
   .plan h3{ font-size:20px; }
   .plan .price{ font-family:var(--serif); font-size:44px; font-weight:500; letter-spacing:-0.02em; color:var(--ink); line-height:1.1; margin-top:6px; }
   .plan .per{ font-size:14px; color:var(--ink-3); }

@@ -11,13 +11,14 @@
   --ink-3:#6B635A;
   --ink-4:#958C81;
   --line:#E6DFD5;
-  --accent:#4F3FD1;
-  --accent-2:#3D2FB0;
-  --accent-soft:#ECE9FB;
-  --amber:#D9963A;
+  --accent:#0A64F6;      /* Ateron blue, from the logo */
+  --accent-2:#0049D6;
+  --accent-soft:#E7F0FF;
+  --cyan:#01B9FC;        /* top of the logo's "A" */
+  --amber:#4CC8FF;       /* (name kept) highlight on the dark band: logo cyan */
   --ok:#2F7A52;
-  --dark:#17130F;
-  --dark-2:#221D18;
+  --dark:#0A1020;      /* the app's navy */
+  --dark-2:#131B2E;
   --serif:'Geist', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* headings (kept name; no serif any more) */
   --sans:'Geist', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --radius:16px;
@@ -28,8 +29,8 @@ html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ animation:none !important; transition:none !important; } }
 html, body{ margin:0; padding:0; }
 body{ background:var(--paper); color:var(--ink); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-::selection{ background:rgba(79,63,209,0.16); }
-a{ color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(79,63,209,0.35); }
+::selection{ background:rgba(10,100,246,0.16); }
+a{ color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(10,100,246,0.35); }
 a:hover{ text-decoration-color:currentColor; }
 a:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
 h1,h2,h3,h4{ color:var(--ink); margin:0; text-wrap:balance; }
@@ -46,8 +47,8 @@ img, svg{ max-width:100%; }
   background:rgba(251,249,246,0.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
 .nav{ height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .brand{ display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; font-size:19px; letter-spacing:-0.03em; text-decoration:none; }
-.brand-mark{ width:28px; height:28px; border-radius:8px; background:var(--accent); display:flex; align-items:center; justify-content:center;
-  color:#fff; font-family:var(--sans); font-size:14px; font-weight:800; }
+.brand-mark{ width:32px; height:32px; display:block; }
+.tagline{ margin:10px 0 0; font-size:13px; font-weight:600; letter-spacing:0.02em; color:var(--accent); }
 .nav-links{ display:flex; gap:6px; }
 .nav-links a{ color:var(--ink-2); font-size:15px; font-weight:500; padding:8px 12px; border-radius:8px; text-decoration:none; }
 .nav-links a:hover{ background:var(--paper-2); color:var(--ink); }
@@ -64,7 +65,7 @@ img, svg{ max-width:100%; }
 /* ---------- buttons ---------- */
 .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; white-space:nowrap; text-decoration:none;
   font:700 16px/1 var(--sans); border-radius:10px; padding:15px 22px; border:none; transition:background 160ms, color 160ms, box-shadow 160ms, transform 160ms; }
-.btn-primary{ background:var(--accent); color:#fff; box-shadow:0 8px 20px -10px rgba(79,63,209,0.7); }
+.btn-primary{ background:var(--accent); color:#fff; box-shadow:0 8px 20px -10px rgba(10,100,246,0.7); }
 .btn-primary:hover{ background:var(--accent-2); transform:translateY(-1px); }
 .btn-ghost{ background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink); }
 .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
@@ -84,9 +85,9 @@ mark.fill{ background:#FFF1B8; color:#6B4E00; border:1px dashed #D9A900; border-
 /* ---------- sections ---------- */
 .section{ padding:104px 0; }
 .section.alt{ background:var(--paper-2); }
-.section.dark{ background:var(--dark); color:#EDE6DC; }
-.section.dark h2, .section.dark h3{ color:#F6F0E7; }
-.section.dark .muted, .section.dark p{ color:#B7AC9F; }
+.section.dark{ background:var(--dark); color:#E4E9F2; }
+.section.dark h2, .section.dark h3{ color:#F4F7FC; }
+.section.dark .muted, .section.dark p{ color:#9DAAC2; }
 .section.dark .eyebrow{ color:var(--amber); }
 .section-head{ max-width:720px; margin:0 0 56px; }
 .section-head h2{ font-size:clamp(34px, 4.6vw, 54px); line-height:1.08; margin-bottom:18px; }
@@ -119,10 +120,10 @@ mark.fill{ background:#FFF1B8; color:#6B4E00; border:1px dashed #D9A900; border-
 .grid-3{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
 .grid-2{ display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
 .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px; }
-.section.dark .card{ background:var(--dark-2); border-color:#332C25; }
+.section.dark .card{ background:var(--dark-2); border-color:#24304A; }
 .card h3{ font-size:19px; margin:16px 0 8px; }
 .card p{ font-size:15.5px; line-height:1.55; color:var(--ink-3); margin:0; }
-.section.dark .card p{ color:#B7AC9F; }
+.section.dark .card p{ color:#9DAAC2; }
 .icon{ width:32px; height:32px; display:inline-flex; align-items:center; justify-content:flex-start; }
 .icon svg{ width:26px; height:26px; stroke:var(--ink); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .section.dark .icon svg{ stroke:var(--amber); }
@@ -140,7 +141,7 @@ mark.fill{ background:#FFF1B8; color:#6B4E00; border:1px dashed #D9A900; border-
 
 /* closing call to action */
 .cta{ padding:0 0 104px; }
-.cta .wrap-wide{ background:var(--accent); color:#fff; border-radius:24px; padding:64px 56px; display:grid; grid-template-columns:1.4fr auto; gap:32px; align-items:center;
+.cta .wrap-wide{ background:linear-gradient(120deg, #0049D6 0%, #0A64F6 55%, #01A8F5 100%); color:#fff; border-radius:24px; padding:64px 56px; display:grid; grid-template-columns:1.4fr auto; gap:32px; align-items:center;
   background-image:radial-gradient(circle at 100% 0%, rgba(255,255,255,0.14), transparent 50%); }
 .cta h2{ color:#fff; font-size:clamp(32px, 4vw, 46px); line-height:1.1; margin-bottom:12px; }
 .cta p{ color:rgba(255,255,255,0.82); font-size:18px; margin:0; max-width:52ch; }
