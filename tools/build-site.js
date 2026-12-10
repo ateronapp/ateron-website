@@ -78,7 +78,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" typ
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 ${extraHead}</head>
 <body>
 <header class="topbar">
@@ -178,9 +178,9 @@ const SHOT = (file, alt, eager = false) => {
   const name = file.replace(/^app-/, '').replace(/\.png$/, '');
   const lazy = eager ? '' : ' loading="lazy"';
   const win = `<img class="os-win" src="/assets/img/app-${name}.png" width="1422" height="1040" alt="${alt} — Windows"${lazy} decoding="async">`;
-  if (!hasMac(name)) return `<figure class="appshot" tabindex="0">${win}</figure>`;
+  if (!hasMac(name)) return `<figure class="appshot">${win}</figure>`;
   const mac = `<img class="os-mac" src="/assets/img/mac-${name}.png" alt="${alt} — Mac"${lazy} decoding="async">`;
-  return `<figure class="appshot" tabindex="0"><div class="os-switch" role="group" aria-label="Show the app on"><button type="button" data-os="win">Windows</button><button type="button" data-os="mac">Mac</button></div>${win}${mac}</figure>`;
+  return `<figure class="appshot"><div class="os-switch" role="group" aria-label="Show the app on"><button type="button" data-os="win">Windows</button><button type="button" data-os="mac">Mac</button></div>${win}${mac}</figure>`;
 };
 const OVERVIEW = SHOT('app-overview.png', 'Ateron on Windows: the Overview screen with drive totals, drive status and recent activity (sample studio data)', true);
 const LIBRARY = SHOT('app-library.png', 'Ateron Library: every folder on every drive, with drive, file count, size and date (sample data)');

@@ -55,8 +55,9 @@ new pages consistent with it.
 - Files: `assets/img/app-<screen>.png` (Windows) and `mac-<screen>.png`
   (Mac). When a `mac-` file exists, the site automatically shows a
   **Windows / Mac** switch on that picture (Mac visitors see Mac first).
-- Shown **smaller** than full width (max 760 px) and **enlarged a little
-  (×1.2) on hover**, so pictures support the text instead of dominating.
+- Shown **smaller** than full width (max 760 px), so pictures support the text
+  instead of dominating. **No hover zoom**: the owner removed it on 2026-12-10
+  (it covered the Windows/Mac switch).
 - Mac screenshots: done 2026-12-10 (Mac demo mode, same sample studio). Still needed: phone-app screenshots.
 
 ## Pages
