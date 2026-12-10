@@ -192,3 +192,7 @@ footer.site .fine{ border-top:1px solid var(--line); padding-top:20px; display:f
 .os-mac{ display:none !important; }
 html[data-os="mac"] .appshot:has(.os-mac) .os-win{ display:none !important; }
 html[data-os="mac"] .appshot .os-mac{ display:block !important; }
+
+/* the logo inside the footer keeps the top-bar look (footer links are block + grey) */
+footer.site a.brand{ display:flex; align-items:center; gap:8px; color:var(--ink); padding:0; }
+footer.site a.brand:hover{ color:var(--ink); }
