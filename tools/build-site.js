@@ -69,21 +69,21 @@ function shell({ route, title, description, body, extraHead = '', noindex = fals
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 <meta name="theme-color" content="#FBF9F6">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<meta property="og:image" content="${SITE}/assets/img/og-image.png">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
+<meta property="og:image" content="${SITE}/assets/img/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 ${extraHead}</head>
 <body>
 <header class="topbar">
   <nav class="nav wrap-wide" aria-label="Main">
-    <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="38" height="38" alt="">Ateron</a>
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png?v=2" width="38" height="38" alt="">Ateron</a>
     <div class="nav-links">${links}</div>
     <div style="display:flex; gap:14px; align-items:center;">
       <a class="btn btn-primary btn-sm" href="/download/">Try free</a>
@@ -109,7 +109,7 @@ ${body.replace(/<span class="eyebrow"[^>]*>[\s\S]*?<\/span>/g, '')}
   <div class="wrap-wide">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="38" height="38" alt="">Ateron</a>
+        <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png?v=2" width="38" height="38" alt="">Ateron</a>
         <p style="margin:12px 0 0; max-width:34ch">The drive catalogue and client tracker for photographers and videographers.</p>
         <p class="tagline">Apex. Index. Access.</p>
       </div>
