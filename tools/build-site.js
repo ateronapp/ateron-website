@@ -83,7 +83,7 @@ ${extraHead}</head>
 <body>
 <header class="topbar">
   <nav class="nav wrap-wide" aria-label="Main">
-    <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="32" height="32" alt="">Ateron</a>
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="38" height="38" alt="">Ateron</a>
     <div class="nav-links">${links}</div>
     <div style="display:flex; gap:14px; align-items:center;">
       <a class="btn btn-primary btn-sm" href="/download/">Try free</a>
@@ -109,7 +109,7 @@ ${body.replace(/<span class="eyebrow"[^>]*>[\s\S]*?<\/span>/g, '')}
   <div class="wrap-wide">
     <div class="cols">
       <div>
-        <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="32" height="32" alt="">Ateron</a>
+        <a class="brand" href="/"><img class="brand-mark" src="/assets/img/logo-mark-96.png" width="38" height="38" alt="">Ateron</a>
         <p style="margin:12px 0 0; max-width:34ch">The drive catalogue and client tracker for photographers and videographers.</p>
         <p class="tagline">Apex. Index. Access.</p>
       </div>

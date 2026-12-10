@@ -46,8 +46,8 @@ img, svg{ max-width:100%; }
 .topbar{ position:sticky; top:0; z-index:20; padding-top:env(safe-area-inset-top, 0px);
   background:rgba(251,249,246,0.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
 .nav{ height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-.brand{ display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; font-size:19px; letter-spacing:-0.03em; text-decoration:none; }
-.brand-mark{ width:32px; height:32px; display:block; }
+.brand{ display:flex; align-items:center; gap:8px; color:var(--ink); font-weight:700; font-size:21px; letter-spacing:-0.03em; text-decoration:none; }
+.brand-mark{ width:38px; height:38px; display:block; }
 .tagline{ margin:10px 0 0; font-size:13px; font-weight:600; letter-spacing:0.02em; color:var(--accent); }
 .nav-links{ display:flex; gap:6px; }
 .nav-links a{ color:var(--ink-2); font-size:15px; font-weight:500; padding:8px 12px; border-radius:8px; text-decoration:none; }
@@ -141,8 +141,8 @@ mark.fill{ background:#FFF1B8; color:#6B4E00; border:1px dashed #D9A900; border-
 
 /* closing call to action */
 .cta{ padding:0 0 104px; }
-.cta .wrap-wide{ background:linear-gradient(120deg, #0049D6 0%, #0A64F6 55%, #01A8F5 100%); color:#fff; border-radius:24px; padding:64px 56px; display:grid; grid-template-columns:1.4fr auto; gap:32px; align-items:center;
-  background-image:radial-gradient(circle at 100% 0%, rgba(255,255,255,0.14), transparent 50%); }
+.cta .wrap-wide{ background-color:#0A64F6; background-image:radial-gradient(circle at 100% 0%, rgba(255,255,255,0.16), transparent 50%), linear-gradient(120deg, #0049D6 0%, #0A64F6 55%, #01A8F5 100%);
+  color:#fff; border-radius:24px; padding:64px 56px; display:grid; grid-template-columns:1.4fr auto; gap:32px; align-items:center; }
 .cta h2{ color:#fff; font-size:clamp(32px, 4vw, 46px); line-height:1.1; margin-bottom:12px; }
 .cta p{ color:rgba(255,255,255,0.82); font-size:18px; margin:0; max-width:52ch; }
 .cta p a{ color:#fff; }
