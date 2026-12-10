@@ -74,7 +74,6 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" hre
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/mockups.css">
 ${extraHead}</head>
 <body>
 <header class="topbar">
@@ -119,12 +118,12 @@ function write(route, html) {
 // ─── Shared pieces ─────────────────────────────────────────────────────────
 const FEATURES = [
   ['drive', 'Every drive, catalogued', 'Plug a drive in and Ateron reads its folders, sizes and file counts automatically. It never opens or copies your photos and videos.'],
-  ['search', 'Find any shoot in seconds', 'Search every folder on every drive at once — even drives sitting on the shelf, unplugged.'],
-  ['flow', 'Track every client', 'Selection link, HDD copy, edits, videos, album, delivery — see where each project stands at a glance.'],
+  ['search', 'Find any shoot in seconds', 'Search every folder on every drive at once, including drives sitting unplugged on the shelf.'],
+  ['flow', 'Track every client', 'Selection link, HDD copy, edits, videos, album and delivery. See where each project stands at a glance.'],
   ['phone', 'Your team, on their phones', 'Assistants and editors update a project’s progress from the free phone app, in the studio or on location.'],
-  ['log', 'Know who changed what', 'The Team Log records every change your team makes — who, what, which client and when.'],
+  ['log', 'Know who changed what', 'The Team Log records every change your team makes: who, what, which client and when.'],
   ['pair', 'A second studio computer', 'Studio plans add a Companion computer that shows the same clients and drives as your main one.'],
-  ['cloud', 'Encrypted cloud backup', 'Ateron’s own records are backed up online, locked with your studio’s recovery code. Nobody else can read them — not even us.'],
+  ['cloud', 'Encrypted cloud backup', 'Ateron’s records are backed up online, locked with your studio’s own recovery code. Nobody else can read them, including us.'],
   ['lock', 'Private by design', 'An app passcode keeps staff out of settings, and everything shared between your devices is encrypted.'],
 ];
 const featureCards = (list) => list.map(([k, h, p]) => `<div class="card">${icon(k)}<h3>${h}</h3><p>${p}</p></div>`).join('');
@@ -149,55 +148,16 @@ const FAQS = [
 ];
 const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary>${a}</details>`).join('')}</div>`;
 
-// ─── Product pictures (sample data; drawn in assets/mockups.css) ───────────
-const SIDE = (on) => `<div class="aw-side">${['Overview', 'Drives', 'Library', 'Clients', 'Activity', 'Team Log'].map((n) => `<div class="it${n === on ? ' on' : ''}"><i></i>${n}</div>`).join('')}<div class="sp"></div><div class="it"><i></i>Settings</div></div>`;
-const WIN = (title, on, main) => `<div class="appwin" role="img" aria-label="The Ateron app: ${on} screen, with sample data"><div class="aw-bar"><span class="aw-ic">A</span><span class="aw-title">${title}</span><span class="aw-ctl"><i></i><i></i><i></i></span></div><div class="aw-body">${SIDE(on)}<div class="aw-main">${main}</div></div></div>`;
-const DRV = [['Studio_4TB_01', true, '3.1 of 4 TB', 78], ['Wedding_SSD_02', true, '1.4 of 2 TB', 70], ['RAW_Archive_2025', false, 'Last seen 3 days ago', 92], ['Client_Master', false, 'Last seen yesterday', 55]];
-const OVERVIEW = WIN('Ateron', 'Overview', `
-  <div class="aw-h">Overview</div>
-  <div class="aw-stats">
-    <div class="aw-stat"><div class="k">TOTAL DRIVES</div><div class="v">14</div></div>
-    <div class="aw-stat"><div class="k">TOTAL INDEXED</div><div class="v">38.6<small>TB</small></div></div>
-    <div class="aw-stat"><div class="k">TOTAL FOLDERS</div><div class="v">21,480</div></div>
-    <div class="aw-stat"><div class="k">ALERTS</div><div class="ok">All drives healthy</div></div>
-  </div>
-  <div class="aw-cols">
-    <div class="aw-panel"><div class="k">DRIVE STATUS</div>${DRV.map(([n, on, s, pct]) => `<div class="drv"><span class="led${on ? ' on' : ''}"></span><span class="n">${n}</span><span class="s">${s}</span><span class="bar"><b style="width:${pct}%"></b></span></div>`).join('')}</div>
-    <div class="aw-panel"><div class="k">RECENT ACTIVITY</div>
-      <div class="act"><time>10:42</time>Wedding_SSD_02 connected — catalogued</div>
-      <div class="act"><time>10:15</time>Priya marked Kapoor Engagement · Album design</div>
-      <div class="act"><time>09:58</time>Sharma Wedding delivered</div>
-      <div class="act"><time>Yest.</time>Backed up to the cloud</div>
-      <div class="act"><time>Yest.</time>Reddy Pre-wedding added</div>
-    </div>
-  </div>`);
-const st = (k, t) => `<span class="st ${k}">${t}</span>`;
-const CLIENTS = WIN('Ateron — Clients', 'Clients', `
-  <div class="aw-h">Clients</div>
-  <div>
-    <div class="cl-row h"><span>CLIENT</span><span>SELECTION</span><span>HDD COPY</span><span>EDITED PHOTOS</span><span>CINEMATIC</span><span>ALBUM</span></div>
-    <div class="cl-row"><span class="nm">Sharma Wedding</span>${st('done', 'Shared')}${st('done', 'Shared')}${st('done', 'Done')}${st('done', 'Done')}${st('done', 'Done')}</div>
-    <div class="cl-row"><span class="nm">Kapoor Engagement</span>${st('done', 'Shared')}${st('done', 'Shared')}${st('done', 'Done')}${st('wip', 'In progress')}${st('wip', 'Designing')}</div>
-    <div class="cl-row"><span class="nm">Reddy Pre-wedding</span>${st('done', 'Shared')}${st('wip', 'Copying')}${st('wip', 'Editing')}${st('todo', 'Not started')}${st('todo', 'Not started')}</div>
-    <div class="cl-row"><span class="nm">Iyer Baby Shoot</span>${st('wip', 'Pending')}${st('todo', 'Not shared')}${st('todo', 'Not started')}${st('todo', 'NA')}${st('todo', 'NA')}</div>
-    <div class="cl-row"><span class="nm">Khan Reception</span>${st('done', 'Shared')}${st('done', 'Shared')}${st('wip', 'Editing')}${st('wip', 'Editing')}${st('todo', 'Not started')}</div>
-  </div>`);
-const LIBRARY = WIN('Ateron — Library', 'Library', `
-  <div class="aw-h">Library</div>
-  <div class="lib-search">sharma</div>
-  <div>
-    <div class="lib-hit"><span class="f"></span><span><b><mark>Sharma</mark> Wedding</b><div class="p">Studio_4TB_01 › 2025 › Weddings · 612 GB · 18,240 files</div></span><span class="pill-on">Connected</span></div>
-    <div class="lib-hit"><span class="f"></span><span><b><mark>Sharma</mark> Wedding — Drone</b><div class="p">RAW_Archive_2025 › Drone · 96 GB · 1,102 files</div></span><span class="pill-off">On the shelf</span></div>
-    <div class="lib-hit"><span class="f"></span><span><b><mark>Sharma</mark> Wedding — Edited</b><div class="p">Client_Master › Deliveries · 41 GB · 2,310 files</div></span><span class="pill-off">On the shelf</span></div>
-  </div>`);
-const PHONE_SHOT = `<div class="phone" role="img" aria-label="The Ateron phone app, with sample clients"><div class="scr"><div class="cam"></div><div class="ttl">Clients</div>
-  <div class="row"><b>Sharma Wedding<span>Delivered</span></b>${st('done', 'Done')}</div>
-  <div class="row"><b>Kapoor Engagement<span>Album design</span></b>${st('wip', 'In progress')}</div>
-  <div class="row"><b>Reddy Pre-wedding<span>Edited photos</span></b>${st('wip', 'In progress')}</div>
-  <div class="row"><b>Iyer Baby Shoot<span>Selection link</span></b>${st('todo', 'Pending')}</div>
-  <div class="row"><b>Khan Reception<span>Cinematic video</span></b>${st('wip', 'In progress')}</div>
-  <div class="row"><b>Das Anniversary<span>HDD copy</span></b>${st('todo', 'Pending')}</div>
-</div></div>`;
+// ─── Product pictures: REAL screenshots of the Windows app ────────────────
+// Taken from a Debug build in demo mode (Services/DemoMode.cs) with the
+// made-up "Lumen Frames Studio" sample data (Ateron.Tests/DemoDataSeeder.cs).
+// To retake: rebuild the sample data, run the app with ATERON_DEMO_DIR, capture.
+const SHOT = (file, alt, eager = false) => `<figure class="appshot"><img src="/assets/img/${file}" width="1422" height="1040" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async"></figure>`;
+const OVERVIEW = SHOT('app-overview.png', 'Ateron on Windows: the Overview screen with drive totals, drive status and recent activity (sample studio data)', true);
+const LIBRARY = SHOT('app-library.png', 'Ateron Library: every folder on every drive, with drive, file count, size and date (sample data)');
+const CLIENTS = SHOT('app-workflow.png', 'Ateron Clients, Workflow tab: each client\u2019s stages and progress (sample data)');
+const TEAMLOG = SHOT('app-teamlog.png', 'Ateron Team Log: who changed which client\u2019s stage, from what to what, and when (sample data)');
+const DRIVES = SHOT('app-drives.png', 'Ateron Drives: every drive with space used, shoots and when it was last connected (sample data)');
 
 // ─── Home ──────────────────────────────────────────────────────────────────
 const homeStyle = `<style>
@@ -244,7 +204,7 @@ write('/', shell({
       <div class="top">
         <h1>Every drive.<br><span class="grad">Every client.</span></h1>
         <div>
-          <p class="sub">Ateron catalogues every hard drive you own and tracks every client’s project — so you always know where a shoot is, and what’s left to deliver.</p>
+          <p class="sub">Ateron keeps a catalogue of every hard drive you own and tracks every client’s project. You always know which drive a shoot is on and what’s left to deliver.</p>
           <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
           <div class="note">${TRIAL_DAYS}-day free trial · Windows and Mac · no card needed</div>
         </div>
@@ -256,7 +216,7 @@ write('/', shell({
 
   <section class="section alt" id="features">
     <div class="wrap-wide">
-      <div class="section-head"><h2>Your studio’s memory, <span class="grad">organised.</span></h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
+      <div class="section-head"><h2>Your studio’s memory, organised.</h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
       <div class="grid-4">${featureCards(FEATURES)}</div>
       <p style="margin:36px 0 0"><a class="more" href="/features/">Explore all features</a></p>
     </div>
@@ -264,14 +224,14 @@ write('/', shell({
 
   <section class="section">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Library</span><h2>Find any shoot in seconds — <span class="grad">even on unplugged drives.</span></h2><p>Type a client’s name. Ateron shows every folder on every drive — and which drive to take off the shelf.</p></div>
+      <div class="section-head"><span class="eyebrow">Library</span><h2>Find any shoot in seconds, even on unplugged drives.</h2><p>Type a client’s name and Ateron lists every folder that matches, on every drive, and tells you which drive to take off the shelf.</p></div>
       <div class="shot">${LIBRARY}</div>
     </div>
   </section>
 
   <section class="section alt">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Clients</span><h2>From the first shoot to <span class="grad">the final album.</span></h2><p>Every client’s progress, stage by stage. Tick stages off as you go and see the whole studio at a glance.</p></div>
+      <div class="section-head"><span class="eyebrow">Clients</span><h2>From the first shoot to the final album.</h2><p>Photos, cinematic and traditional video, album. See each client’s progress stage by stage, and the whole studio at a glance.</p></div>
       <div class="stages" aria-label="Example stages of a client project">${STAGES.map((s, i) => `<span class="stage ${i < 3 ? 'done' : i === 3 ? 'now' : ''}">${s}</span>`).join('')}</div>
       <div class="shot" style="margin-top:48px">${CLIENTS}</div>
     </div>
@@ -280,12 +240,12 @@ write('/', shell({
   <section class="section">
     <div class="wrap-wide split">
       <div>
-        <span class="eyebrow">Free phone app</span>
-        <h2>Your team updates progress. Right from the shoot.</h2>
-        <p>Assistants and editors see the clients they work on and mark stages done — on the studio Wi-Fi or on location. Every change lands on your computer and in the Team Log.</p>
-        <ul class="ticks"><li>Pairs with a one-time code shown on your computer</li><li>Works on the studio Wi-Fi and away from it</li><li>Remove a phone any time — it loses access at once</li></ul>
+        <span class="eyebrow">Team Log</span>
+        <h2>Your team updates progress from their phones.</h2>
+        <p>Assistants and editors use the free phone app to record what they\u2019ve done, on the studio Wi-Fi or on location. Every change shows up in the Team Log on your computer, with who did it and when.</p>
+        <ul class="ticks"><li>Pairs with a one-time code shown on your computer</li><li>Works on the studio Wi-Fi and away from it</li><li>Remove a phone any time and it loses access at once</li></ul>
       </div>
-      <div>${PHONE_SHOT}</div>
+      <div>${TEAMLOG}</div>
     </div>
   </section>
 
@@ -293,11 +253,11 @@ write('/', shell({
     <div class="wrap-wide split">
       <div>
         <span class="eyebrow">Privacy</span>
-        <h2>Your work <span class="grad">stays yours.</span></h2>
+        <h2>Your work stays yours.</h2>
         <p>Ateron reads folder names and sizes to build its catalogue. Your photos and videos never leave your drives.</p>
         <ul class="ticks">
           <li>Everything shared between your computers and phones is encrypted</li>
-          <li>Cloud backups are locked with your own recovery code — not even we can read them</li>
+          <li>Cloud backups are locked with your own recovery code. We can\u2019t read them either</li>
           <li>An app passcode or Windows Hello keeps settings away from staff</li>
         </ul>
         <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:var(--amber)">Read our Privacy Policy</a></p>
@@ -313,10 +273,10 @@ write('/', shell({
 
   <section class="section">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Getting started</span><h2>Up and running <span class="grad">in five minutes.</span></h2></div>
+      <div class="section-head"><span class="eyebrow">Getting started</span><h2>Up and running in five minutes.</h2></div>
       <div class="steps">
-        <div class="card"><h3>Install and plug in</h3><p>Install Ateron and connect your drives. Each is catalogued on its own — folders, sizes, file counts.</p></div>
-        <div class="card"><h3>Add your clients</h3><p>Give each client a card and tick off stages as you go — selection, HDD copy, edits, videos, album, delivery.</p></div>
+        <div class="card"><h3>Install and plug in</h3><p>Install Ateron and connect your drives. Each one is catalogued automatically: folders, sizes and file counts.</p></div>
+        <div class="card"><h3>Add your clients</h3><p>Your shoot folders become client cards. Mark each stage as you go: selection, HDD copy, edits, videos, album, delivery.</p></div>
         <div class="card"><h3>Bring in your team</h3><p>Your team pairs the free phone app and updates progress from anywhere. You see every change.</p></div>
       </div>
     </div>
@@ -344,8 +304,8 @@ write('/features/', shell({
   title: 'Features — Ateron',
   description: 'Drive catalogue, search across unplugged drives, client workflow tracking, a free phone app for your team, Team Log, encrypted cloud backup.',
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Features</span><h1>Everything a busy studio <span class="grad">needs.</span></h1><p>Built for photographers and videographers with more drives than shelves and more clients than hours.</p></header>
-  <section class="section" style="padding-top:0"><div class="wrap-wide"><div class="shot">${OVERVIEW}</div></div></section>
+  <header class="page-head wrap"><span class="eyebrow">Features</span><h1>Everything a busy studio needs.</h1><p>Built for photographers and videographers with more drives than shelves and more clients than hours.</p></header>
+  <section class="section" style="padding-top:0"><div class="wrap-wide"><div class="shot">${DRIVES}</div></div></section>
   <section class="section alt"><div class="wrap-wide">
     <div class="section-head"><h2>Drives and library.</h2></div>
     <div class="grid-3">${featureCards([FEATURES[0], FEATURES[1], MORE[0]])}</div>
@@ -387,7 +347,7 @@ write('/download/', shell({
   description: `Download Ateron for Windows or Mac. Every feature free for ${TRIAL_DAYS} days, no card needed.`,
   extraHead: dlStyle,
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature, <span class="grad">free for ${TRIAL_DAYS} days.</span></h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature free for ${TRIAL_DAYS} days.</h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap dl">
       <div class="card" id="windows">
@@ -468,7 +428,7 @@ write('/pricing/', shell({
   description: `Ateron plans for single photographers and studios. Try every feature free for ${TRIAL_DAYS} days; full refund within ${REFUND_DAYS} days.`,
   extraHead: priceStyle,
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing, <span class="grad">made for Indian studios.</span></h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing for Indian studios.</h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
       <div class="plans">
@@ -494,7 +454,7 @@ write('/faq/', shell({
   title: 'FAQ — Ateron',
   description: 'Answers about Ateron: what it uploads (not your photos), working offline, security, the free trial, Windows install warning, refunds and payments.',
   body: `
-  <header class="page-head wrap"><span class="eyebrow">FAQ</span><h1>Questions, <span class="grad">answered.</span></h1><p>Can’t find yours? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">FAQ</span><h1>Questions and answers</h1><p>Can’t find yours? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></header>
   <section class="section" style="padding-top:0"><div class="wrap">${faqList(FAQS)}</div></section>
 ${ctaBand()}`,
 }));

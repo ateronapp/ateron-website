@@ -74,7 +74,6 @@ img, svg{ max-width:100%; }
 
 /* ---------- type helpers ---------- */
 .eyebrow, .kicker{ display:inline-flex; align-items:center; gap:10px; font:700 12.5px/1 var(--sans); letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
-.eyebrow::before, .kicker::before{ content:''; width:24px; height:2px; background:currentColor; border-radius:2px; }
 .grad{ font-style:italic; color:var(--accent); }
 .muted{ color:var(--ink-3); }
 .faint{ color:var(--ink-4); }
@@ -177,3 +176,8 @@ footer.site .fine{ border-top:1px solid var(--line); padding-top:20px; display:f
   .section-head p, .page-head p{ font-size:18px; }
   .cta .wrap-wide{ margin:0 18px; padding:40px 24px; }
 }
+
+/* real app screenshots */
+.appshot{ margin:0; }
+.appshot img{ display:block; width:100%; height:auto; border-radius:12px; background:#0B1020;
+  box-shadow:0 0 0 1px rgba(30,26,22,0.12), 0 40px 80px -30px rgba(40,25,10,0.45), 0 14px 28px -16px rgba(40,25,10,0.25); }
