@@ -10,18 +10,18 @@
 <meta property="og:description" content="Download Ateron for Windows or Mac. Every feature free for 90 days, no card needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ateron.in/download/">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FBF9F6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237B6CF0'/%3E%3Cstop offset='1' stop-color='%234A3BC4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/mockups.css">
 <style>
   .dl{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .dl .card{ text-align:center; padding:48px 32px; display:grid; gap:14px; justify-items:center; }
-  .dl .card .icon svg{ stroke:var(--ink); width:40px; height:40px; }
-  .dl h2{ font-size:32px; font-weight:600; letter-spacing:-0.03em; }
+  .dl .card{ padding:40px 34px; display:grid; gap:14px; justify-items:start; }
+  .dl .card .icon{ width:56px; height:56px; } .dl .card .icon svg{ width:30px; height:30px; }
+  .dl h2{ font-size:34px; }
   .dl ul{ list-style:none; margin:0; padding:0; color:var(--ink-3); font-size:15px; }
   .shots{ display:grid; grid-template-columns:1fr 1fr; gap:28px; max-width:900px; margin:0 auto; }
   .ss{ border-radius:8px; overflow:hidden; background:#0067C0; color:#fff; font-family:'Segoe UI', var(--font); letter-spacing:0; box-shadow:0 24px 50px -24px rgba(0,0,0,0.45); }
@@ -32,8 +32,8 @@
   .ss .hl{ outline:2.5px solid #FFD60A; outline-offset:4px; border-radius:2px; }
   .ss .foot{ margin-top:auto; display:flex; justify-content:flex-end; gap:8px; }
   .ss .b{ border:1px solid rgba(255,255,255,0.9); padding:6px 18px; font-size:12.5px; }
-  .step-n{ font-size:15px; font-weight:600; color:var(--ink); margin:0 0 12px; }
-  .store{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .step-n{ font-size:13px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin:0 0 12px; }
+  .store{ display:flex; gap:12px; flex-wrap:wrap; }
   @media (max-width: 800px){ .dl, .shots{ grid-template-columns:1fr; } }
 </style></head>
 <body>
@@ -49,7 +49,7 @@
 </header>
 <main>
 
-  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature,<br><span class="grad">free for 90 days.</span></h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature, <span class="grad">free for 90 days.</span></h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap dl">
       <div class="card" id="windows">
@@ -75,7 +75,7 @@
         <a class="btn btn-primary" href="#" aria-disabled="true">App Store</a>
         <a class="btn btn-primary" href="#" aria-disabled="true">Google Play</a>
       </div>
-      <p class="small" style="text-align:center; margin:16px 0 0"><mark class="fill">[store links once the apps are published]</mark></p>
+      <p class="small" style="margin:16px 0 0"><mark class="fill">[store links once the apps are published]</mark></p>
     </div>
   </section>
   <section class="section" id="windows-help">
@@ -103,9 +103,8 @@
     </div>
   </section>
 
-  <section class="cta"><div class="wrap">
-    <h2>Questions before you install?</h2>
-    <p>Read the <a href="/faq/">FAQ</a> or write to us at <a href="mailto:support@ateron.in">support@ateron.in</a>. We read every message.</p>
+  <section class="cta"><div class="wrap-wide">
+    <div><h2>Questions before you install?</h2><p>Read the <a href="/faq/">FAQ</a> or write to us at <a href="mailto:support@ateron.in">support@ateron.in</a>. We read every message.</p></div>
     <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
   </div></section>
 </main>

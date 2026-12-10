@@ -10,36 +10,42 @@
 <meta property="og:description" content="Ateron catalogues every hard drive and tracks every client project for photographers and videographers. Windows and Mac. Try it free for 90 days.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ateron.in/">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FBF9F6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237B6CF0'/%3E%3Cstop offset='1' stop-color='%234A3BC4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/mockups.css">
 <style>
-  .hero{ text-align:center; padding:96px 0 0; }
-  .hero h1{ font-size:clamp(48px, 8vw, 96px); font-weight:700; line-height:1.02; letter-spacing:-0.045em; margin:0 0 20px; }
-  .hero .sub{ font-size:clamp(20px, 2.4vw, 25px); line-height:1.35; color:var(--ink-3); max-width:700px; margin:0 auto 32px; letter-spacing:-0.02em; }
-  .hero .row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .hero{ padding:88px 0 0; position:relative; }
+  .hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:46%; background:var(--paper-2); z-index:-1; }
+  .hero .top{ display:grid; grid-template-columns:1.25fr 1fr; gap:56px; align-items:end; }
+  .hero h1{ font-size:clamp(50px, 7.4vw, 92px); line-height:0.98; letter-spacing:-0.03em; margin:0; }
+  .hero .sub{ font-size:20px; line-height:1.55; color:var(--ink-3); margin:0 0 28px; }
+  .hero .row{ display:flex; gap:12px; flex-wrap:wrap; }
   .hero .note{ margin-top:16px; font-size:14px; color:var(--ink-3); }
-  .hero .shot{ margin-top:64px; padding:0 22px; }
-  .hero-fade{ height:96px; }
+  .hero .shot{ margin-top:64px; }
+  .hero-fade{ height:88px; }
+  @media (max-width: 900px){ .hero .top{ grid-template-columns:1fr; gap:24px; } }
   .split{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
-  .split h2{ font-size:clamp(32px, 4.2vw, 48px); font-weight:600; letter-spacing:-0.035em; line-height:1.08; margin:0 0 18px; }
+  .split h2{ font-size:clamp(32px, 4.2vw, 50px); line-height:1.08; margin:0 0 18px; }
   .split p{ font-size:19px; color:var(--ink-3); margin:0 0 14px; }
   .ticks{ list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px; }
   .ticks li{ padding-left:30px; position:relative; color:var(--ink-2); font-size:17px; }
   .ticks li::before{ content:''; position:absolute; left:2px; top:5px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
   .section.dark .ticks li{ color:#D2D2D7; }
-  .section.dark .ticks li::before{ border-color:#B4A9FF; }
+  .section.dark .ticks li::before{ border-color:var(--amber); }
   .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
   .steps .card{ counter-increment:s; }
-  .steps .card::before{ content:counter(s); display:block; font-size:44px; font-weight:700; letter-spacing:-0.04em; color:var(--accent); line-height:1; }
-  .stages{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:820px; margin:0 auto; }
-  .stage{ padding:10px 18px; border-radius:980px; background:#fff; font-size:15px; font-weight:500; color:var(--ink-2); box-shadow:0 0 0 1px var(--line) inset; }
-  .stage.done{ color:var(--ok); box-shadow:0 0 0 1px #BFE7CF inset; background:#F1FBF5; }
-  .stage.now{ color:#fff; background:var(--ink); box-shadow:none; }
+  .steps .card::before{ content:counter(s, decimal-leading-zero); display:block; font-family:var(--serif); font-style:italic; font-size:44px; color:var(--accent); line-height:1; }
+  .stages{ display:flex; flex-wrap:wrap; gap:8px; counter-reset:st; }
+  .stage{ counter-increment:st; padding:10px 16px 10px 12px; border-radius:10px; background:var(--card); font-size:15px; font-weight:600; color:var(--ink-2); box-shadow:0 0 0 1px var(--line) inset; display:flex; gap:8px; align-items:center; }
+  .stage::before{ content:counter(st); width:22px; height:22px; border-radius:6px; background:var(--paper-2); color:var(--ink-3); font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .stage.done{ color:var(--ok); }
+  .stage.done::before{ content:'✓'; background:#E1F1E7; color:var(--ok); }
+  .stage.now{ color:#fff; background:var(--accent); box-shadow:none; }
+  .stage.now::before{ background:rgba(255,255,255,0.2); color:#fff; }
   @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } .steps{ grid-template-columns:1fr; } .hero{ padding-top:64px; } }
 </style></head>
 <body>
@@ -58,12 +64,16 @@
   <section class="hero">
     <div class="wrap">
       <span class="eyebrow">For photographers and videographers</span>
-      <h1>Every drive.<br><span class="grad">Every client.</span></h1>
-      <p class="sub">Ateron catalogues every hard drive you own and tracks every client’s project — so you always know where a shoot is, and what’s left to deliver.</p>
-      <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
-      <div class="note">90-day free trial · Windows and Mac · no card needed</div>
+      <div class="top">
+        <h1>Every drive.<br><span class="grad">Every client.</span></h1>
+        <div>
+          <p class="sub">Ateron catalogues every hard drive you own and tracks every client’s project — so you always know where a shoot is, and what’s left to deliver.</p>
+          <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
+          <div class="note">90-day free trial · Windows and Mac · no card needed</div>
+        </div>
+      </div>
     </div>
-    <div class="shot"><div class="appwin" role="img" aria-label="The Ateron app: Overview screen, with sample data"><div class="aw-bar"><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-title">Ateron</span></div><div class="aw-body"><div class="aw-side"><div class="it on"><i></i>Overview</div><div class="it"><i></i>Drives</div><div class="it"><i></i>Library</div><div class="it"><i></i>Clients</div><div class="it"><i></i>Activity</div><div class="it"><i></i>Team Log</div><div class="sp"></div><div class="it"><i></i>Settings</div></div><div class="aw-main">
+    <div class="shot wrap-wide"><div class="appwin" role="img" aria-label="The Ateron app: Overview screen, with sample data"><div class="aw-bar"><span class="aw-ic">A</span><span class="aw-title">Ateron</span><span class="aw-ctl"><i></i><i></i><i></i></span></div><div class="aw-body"><div class="aw-side"><div class="it on"><i></i>Overview</div><div class="it"><i></i>Drives</div><div class="it"><i></i>Library</div><div class="it"><i></i>Clients</div><div class="it"><i></i>Activity</div><div class="it"><i></i>Team Log</div><div class="sp"></div><div class="it"><i></i>Settings</div></div><div class="aw-main">
   <div class="aw-h">Overview</div>
   <div class="aw-stats">
     <div class="aw-stat"><div class="k">TOTAL DRIVES</div><div class="v">14</div></div>
@@ -86,16 +96,16 @@
 
   <section class="section alt" id="features">
     <div class="wrap-wide">
-      <div class="section-head"><h2>Your studio’s memory.<br>Organised.</h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
+      <div class="section-head"><h2>Your studio’s memory, <span class="grad">organised.</span></h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
       <div class="grid-4"><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14h.01M11 14h6"/></svg></span><h3>Every drive, catalogued</h3><p>Plug a drive in and Ateron reads its folders, sizes and file counts automatically. It never opens or copies your photos and videos.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>Find any shoot in seconds</h3><p>Search every folder on every drive at once — even drives sitting on the shelf, unplugged.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg></span><h3>Track every client</h3><p>Selection link, HDD copy, edits, videos, album, delivery — see where each project stands at a glance.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Your team, on their phones</h3><p>Assistants and editors update a project’s progress from the free phone app, in the studio or on location.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h11v16H8zM5 8h3M5 12h3M5 16h3M11 9h5M11 13h5"/></svg></span><h3>Know who changed what</h3><p>The Team Log records every change your team makes — who, what, which client and when.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="12" height="9" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="16.5" y="8" width="5" height="10" rx="1.5"/></svg></span><h3>A second studio computer</h3><p>Studio plans add a Companion computer that shows the same clients and drives as your main one.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><rect x="10" y="12.5" width="4.5" height="4" rx="1"/><path d="M11 12.5v-1a1.25 1.25 0 0 1 2.5 0v1"/></svg></span><h3>Encrypted cloud backup</h3><p>Ateron’s own records are backed up online, locked with your studio’s recovery code. Nobody else can read them — not even us.</p></div><div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><h3>Private by design</h3><p>An app passcode keeps staff out of settings, and everything shared between your devices is encrypted.</p></div></div>
-      <p style="text-align:center; margin:40px 0 0"><a class="more" href="/features/">Explore all features</a></p>
+      <p style="margin:36px 0 0"><a class="more" href="/features/">Explore all features</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Library</span><h2>Find any shoot in seconds.<br><span class="grad">Even on unplugged drives.</span></h2><p>Type a client’s name. Ateron shows every folder on every drive — and which drive to take off the shelf.</p></div>
-      <div class="shot"><div class="appwin" role="img" aria-label="The Ateron app: Library screen, with sample data"><div class="aw-bar"><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-title">Ateron — Library</span></div><div class="aw-body"><div class="aw-side"><div class="it"><i></i>Overview</div><div class="it"><i></i>Drives</div><div class="it on"><i></i>Library</div><div class="it"><i></i>Clients</div><div class="it"><i></i>Activity</div><div class="it"><i></i>Team Log</div><div class="sp"></div><div class="it"><i></i>Settings</div></div><div class="aw-main">
+      <div class="section-head"><span class="eyebrow">Library</span><h2>Find any shoot in seconds — <span class="grad">even on unplugged drives.</span></h2><p>Type a client’s name. Ateron shows every folder on every drive — and which drive to take off the shelf.</p></div>
+      <div class="shot"><div class="appwin" role="img" aria-label="The Ateron app: Library screen, with sample data"><div class="aw-bar"><span class="aw-ic">A</span><span class="aw-title">Ateron — Library</span><span class="aw-ctl"><i></i><i></i><i></i></span></div><div class="aw-body"><div class="aw-side"><div class="it"><i></i>Overview</div><div class="it"><i></i>Drives</div><div class="it on"><i></i>Library</div><div class="it"><i></i>Clients</div><div class="it"><i></i>Activity</div><div class="it"><i></i>Team Log</div><div class="sp"></div><div class="it"><i></i>Settings</div></div><div class="aw-main">
   <div class="aw-h">Library</div>
   <div class="lib-search">sharma</div>
   <div>
@@ -108,9 +118,9 @@
 
   <section class="section alt">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Clients</span><h2>From the first shoot<br>to the final album.</h2><p>Every client’s progress, stage by stage. Tick stages off as you go and see the whole studio at a glance.</p></div>
+      <div class="section-head"><span class="eyebrow">Clients</span><h2>From the first shoot to <span class="grad">the final album.</span></h2><p>Every client’s progress, stage by stage. Tick stages off as you go and see the whole studio at a glance.</p></div>
       <div class="stages" aria-label="Example stages of a client project"><span class="stage done">Selection Link</span><span class="stage done">HDD Copy</span><span class="stage done">Edited Photos</span><span class="stage now">Cinematic Video</span><span class="stage ">Traditional Video</span><span class="stage ">Album Design</span><span class="stage ">Delivered</span></div>
-      <div class="shot" style="margin-top:48px"><div class="appwin" role="img" aria-label="The Ateron app: Clients screen, with sample data"><div class="aw-bar"><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-title">Ateron — Clients</span></div><div class="aw-body"><div class="aw-side"><div class="it"><i></i>Overview</div><div class="it"><i></i>Drives</div><div class="it"><i></i>Library</div><div class="it on"><i></i>Clients</div><div class="it"><i></i>Activity</div><div class="it"><i></i>Team Log</div><div class="sp"></div><div class="it"><i></i>Settings</div></div><div class="aw-main">
+      <div class="shot" style="margin-top:48px"><div class="appwin" role="img" aria-label="The Ateron app: Clients screen, with sample data"><div class="aw-bar"><span class="aw-ic">A</span><span class="aw-title">Ateron — Clients</span><span class="aw-ctl"><i></i><i></i><i></i></span></div><div class="aw-body"><div class="aw-side"><div class="it"><i></i>Overview</div><div class="it"><i></i>Drives</div><div class="it"><i></i>Library</div><div class="it on"><i></i>Clients</div><div class="it"><i></i>Activity</div><div class="it"><i></i>Team Log</div><div class="sp"></div><div class="it"><i></i>Settings</div></div><div class="aw-main">
   <div class="aw-h">Clients</div>
   <div>
     <div class="cl-row h"><span>CLIENT</span><span>SELECTION</span><span>HDD COPY</span><span>EDITED PHOTOS</span><span>CINEMATIC</span><span>ALBUM</span></div>
@@ -131,7 +141,7 @@
         <p>Assistants and editors see the clients they work on and mark stages done — on the studio Wi-Fi or on location. Every change lands on your computer and in the Team Log.</p>
         <ul class="ticks"><li>Pairs with a one-time code shown on your computer</li><li>Works on the studio Wi-Fi and away from it</li><li>Remove a phone any time — it loses access at once</li></ul>
       </div>
-      <div><div class="phone" role="img" aria-label="The Ateron phone app, with sample clients"><div class="scr"><div class="isl"></div><div class="ttl">Clients</div>
+      <div><div class="phone" role="img" aria-label="The Ateron phone app, with sample clients"><div class="scr"><div class="cam"></div><div class="ttl">Clients</div>
   <div class="row"><b>Sharma Wedding<span>Delivered</span></b><span class="st done">Done</span></div>
   <div class="row"><b>Kapoor Engagement<span>Album design</span></b><span class="st wip">In progress</span></div>
   <div class="row"><b>Reddy Pre-wedding<span>Edited photos</span></b><span class="st wip">In progress</span></div>
@@ -145,15 +155,15 @@
   <section class="section dark">
     <div class="wrap-wide split">
       <div>
-        <span class="eyebrow" style="color:#B4A9FF">Privacy</span>
-        <h2>Your work stays yours.</h2>
+        <span class="eyebrow">Privacy</span>
+        <h2>Your work <span class="grad">stays yours.</span></h2>
         <p>Ateron reads folder names and sizes to build its catalogue. Your photos and videos never leave your drives.</p>
         <ul class="ticks">
           <li>Everything shared between your computers and phones is encrypted</li>
           <li>Cloud backups are locked with your own recovery code — not even we can read them</li>
           <li>An app passcode or Windows Hello keeps settings away from staff</li>
         </ul>
-        <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:#B4A9FF">Read our Privacy Policy</a></p>
+        <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:var(--amber)">Read our Privacy Policy</a></p>
       </div>
       <div class="grid-2">
         <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Never opens your files</h3><p>Catalogues. Never copies.</p></div>
@@ -166,7 +176,7 @@
 
   <section class="section">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Getting started</span><h2>Up and running in five minutes.</h2></div>
+      <div class="section-head"><span class="eyebrow">Getting started</span><h2>Up and running <span class="grad">in five minutes.</span></h2></div>
       <div class="steps">
         <div class="card"><h3>Install and plug in</h3><p>Install Ateron and connect your drives. Each is catalogued on its own — folders, sizes, file counts.</p></div>
         <div class="card"><h3>Add your clients</h3><p>Give each client a card and tick off stages as you go — selection, HDD copy, edits, videos, album, delivery.</p></div>
@@ -176,16 +186,15 @@
   </section>
 
   <section class="section alt">
-    <div class="wrap">
-      <div class="section-head"><h2>Questions.</h2></div>
+    <div class="wrap-wide">
+      <div class="section-head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
       <div class="faq"><details><summary>Does Ateron upload my photos or videos?</summary><p>No. Ateron only reads folder names, sizes and file counts so it can catalogue your drives. Your photos and videos never leave your drives.</p></details><details><summary>Do I need the internet?</summary><p>Not for everyday use — the catalogue, search and client tracking all work offline. Ateron checks your licence online every few days (it keeps working for 30 days without a connection), and the internet is needed for cloud backup and for the phone app when your team is away from the studio.</p></details><details><summary>Is my studio’s data safe?</summary><p>Yes. Traffic between your computers and phones is encrypted, and the copy your phones read from the cloud and your cloud backups are encrypted on your own computer with keys only your devices hold — neither we nor Google can read them. See our <a href="/privacy/">Privacy Policy</a>.</p></details><details><summary>What happens after the 90-day trial?</summary><p>If you don’t buy, Ateron switches to read-only: you can still look up every drive and client, but not change anything. Nothing is deleted. Buy any time to unlock it again.</p></details><details><summary>Which computers does it run on?</summary><p>Windows 10 or 11 (64-bit), and Macs with macOS 14 Sonoma or later. The phone app is for iPhone and Android.</p></details></div>
-      <p style="text-align:center; margin:32px 0 0"><a class="more" href="/faq/">All questions</a></p>
+      <p style="margin:32px 0 0"><a class="more" href="/faq/">All questions</a></p>
     </div>
   </section>
 
-  <section class="cta"><div class="wrap">
-    <h2>Try Ateron free for 90 days.</h2>
-    <p>Every feature, no card needed. If you buy and change your mind, you get a full refund within 7 days.</p>
+  <section class="cta"><div class="wrap-wide">
+    <div><h2>Try Ateron free for 90 days.</h2><p>Every feature, no card needed. If you buy and change your mind, you get a full refund within 7 days.</p></div>
     <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
   </div></section>
 </main>

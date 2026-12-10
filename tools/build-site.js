@@ -68,11 +68,11 @@ function shell({ route, title, description, body, extraHead = '', noindex = fals
 <meta property="og:description" content="${description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FBF9F6">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" href="${FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/mockups.css">
 ${extraHead}</head>
@@ -130,9 +130,8 @@ const FEATURES = [
 const featureCards = (list) => list.map(([k, h, p]) => `<div class="card">${icon(k)}<h3>${h}</h3><p>${p}</p></div>`).join('');
 const STAGES = ['Selection Link', 'HDD Copy', 'Edited Photos', 'Cinematic Video', 'Traditional Video', 'Album Design', 'Delivered'];
 const ctaBand = (h = 'Try Ateron free for ' + TRIAL_DAYS + ' days.', p = 'Every feature, no card needed. If you buy and change your mind, you get a full refund within ' + REFUND_DAYS + ' days.') => `
-  <section class="cta"><div class="wrap">
-    <h2>${h}</h2>
-    <p>${p}</p>
+  <section class="cta"><div class="wrap-wide">
+    <div><h2>${h}</h2><p>${p}</p></div>
     <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
   </div></section>`;
 
@@ -152,7 +151,7 @@ const faqList = (items) => `<div class="faq">${items.map(([q, a]) => `<details><
 
 // ─── Product pictures (sample data; drawn in assets/mockups.css) ───────────
 const SIDE = (on) => `<div class="aw-side">${['Overview', 'Drives', 'Library', 'Clients', 'Activity', 'Team Log'].map((n) => `<div class="it${n === on ? ' on' : ''}"><i></i>${n}</div>`).join('')}<div class="sp"></div><div class="it"><i></i>Settings</div></div>`;
-const WIN = (title, on, main) => `<div class="appwin" role="img" aria-label="The Ateron app: ${on} screen, with sample data"><div class="aw-bar"><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-dot"></span><span class="aw-title">${title}</span></div><div class="aw-body">${SIDE(on)}<div class="aw-main">${main}</div></div></div>`;
+const WIN = (title, on, main) => `<div class="appwin" role="img" aria-label="The Ateron app: ${on} screen, with sample data"><div class="aw-bar"><span class="aw-ic">A</span><span class="aw-title">${title}</span><span class="aw-ctl"><i></i><i></i><i></i></span></div><div class="aw-body">${SIDE(on)}<div class="aw-main">${main}</div></div></div>`;
 const DRV = [['Studio_4TB_01', true, '3.1 of 4 TB', 78], ['Wedding_SSD_02', true, '1.4 of 2 TB', 70], ['RAW_Archive_2025', false, 'Last seen 3 days ago', 92], ['Client_Master', false, 'Last seen yesterday', 55]];
 const OVERVIEW = WIN('Ateron', 'Overview', `
   <div class="aw-h">Overview</div>
@@ -191,7 +190,7 @@ const LIBRARY = WIN('Ateron — Library', 'Library', `
     <div class="lib-hit"><span class="f"></span><span><b><mark>Sharma</mark> Wedding — Drone</b><div class="p">RAW_Archive_2025 › Drone · 96 GB · 1,102 files</div></span><span class="pill-off">On the shelf</span></div>
     <div class="lib-hit"><span class="f"></span><span><b><mark>Sharma</mark> Wedding — Edited</b><div class="p">Client_Master › Deliveries · 41 GB · 2,310 files</div></span><span class="pill-off">On the shelf</span></div>
   </div>`);
-const PHONE_SHOT = `<div class="phone" role="img" aria-label="The Ateron phone app, with sample clients"><div class="scr"><div class="isl"></div><div class="ttl">Clients</div>
+const PHONE_SHOT = `<div class="phone" role="img" aria-label="The Ateron phone app, with sample clients"><div class="scr"><div class="cam"></div><div class="ttl">Clients</div>
   <div class="row"><b>Sharma Wedding<span>Delivered</span></b>${st('done', 'Done')}</div>
   <div class="row"><b>Kapoor Engagement<span>Album design</span></b>${st('wip', 'In progress')}</div>
   <div class="row"><b>Reddy Pre-wedding<span>Edited photos</span></b>${st('wip', 'In progress')}</div>
@@ -202,28 +201,34 @@ const PHONE_SHOT = `<div class="phone" role="img" aria-label="The Ateron phone a
 
 // ─── Home ──────────────────────────────────────────────────────────────────
 const homeStyle = `<style>
-  .hero{ text-align:center; padding:96px 0 0; }
-  .hero h1{ font-size:clamp(48px, 8vw, 96px); font-weight:700; line-height:1.02; letter-spacing:-0.045em; margin:0 0 20px; }
-  .hero .sub{ font-size:clamp(20px, 2.4vw, 25px); line-height:1.35; color:var(--ink-3); max-width:700px; margin:0 auto 32px; letter-spacing:-0.02em; }
-  .hero .row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .hero{ padding:88px 0 0; position:relative; }
+  .hero::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:46%; background:var(--paper-2); z-index:-1; }
+  .hero .top{ display:grid; grid-template-columns:1.25fr 1fr; gap:56px; align-items:end; }
+  .hero h1{ font-size:clamp(50px, 7.4vw, 92px); line-height:0.98; letter-spacing:-0.03em; margin:0; }
+  .hero .sub{ font-size:20px; line-height:1.55; color:var(--ink-3); margin:0 0 28px; }
+  .hero .row{ display:flex; gap:12px; flex-wrap:wrap; }
   .hero .note{ margin-top:16px; font-size:14px; color:var(--ink-3); }
-  .hero .shot{ margin-top:64px; padding:0 22px; }
-  .hero-fade{ height:96px; }
+  .hero .shot{ margin-top:64px; }
+  .hero-fade{ height:88px; }
+  @media (max-width: 900px){ .hero .top{ grid-template-columns:1fr; gap:24px; } }
   .split{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
-  .split h2{ font-size:clamp(32px, 4.2vw, 48px); font-weight:600; letter-spacing:-0.035em; line-height:1.08; margin:0 0 18px; }
+  .split h2{ font-size:clamp(32px, 4.2vw, 50px); line-height:1.08; margin:0 0 18px; }
   .split p{ font-size:19px; color:var(--ink-3); margin:0 0 14px; }
   .ticks{ list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px; }
   .ticks li{ padding-left:30px; position:relative; color:var(--ink-2); font-size:17px; }
   .ticks li::before{ content:''; position:absolute; left:2px; top:5px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
   .section.dark .ticks li{ color:#D2D2D7; }
-  .section.dark .ticks li::before{ border-color:#B4A9FF; }
+  .section.dark .ticks li::before{ border-color:var(--amber); }
   .steps{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
   .steps .card{ counter-increment:s; }
-  .steps .card::before{ content:counter(s); display:block; font-size:44px; font-weight:700; letter-spacing:-0.04em; color:var(--accent); line-height:1; }
-  .stages{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:820px; margin:0 auto; }
-  .stage{ padding:10px 18px; border-radius:980px; background:#fff; font-size:15px; font-weight:500; color:var(--ink-2); box-shadow:0 0 0 1px var(--line) inset; }
-  .stage.done{ color:var(--ok); box-shadow:0 0 0 1px #BFE7CF inset; background:#F1FBF5; }
-  .stage.now{ color:#fff; background:var(--ink); box-shadow:none; }
+  .steps .card::before{ content:counter(s, decimal-leading-zero); display:block; font-family:var(--serif); font-style:italic; font-size:44px; color:var(--accent); line-height:1; }
+  .stages{ display:flex; flex-wrap:wrap; gap:8px; counter-reset:st; }
+  .stage{ counter-increment:st; padding:10px 16px 10px 12px; border-radius:10px; background:var(--card); font-size:15px; font-weight:600; color:var(--ink-2); box-shadow:0 0 0 1px var(--line) inset; display:flex; gap:8px; align-items:center; }
+  .stage::before{ content:counter(st); width:22px; height:22px; border-radius:6px; background:var(--paper-2); color:var(--ink-3); font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .stage.done{ color:var(--ok); }
+  .stage.done::before{ content:'✓'; background:#E1F1E7; color:var(--ok); }
+  .stage.now{ color:#fff; background:var(--accent); box-shadow:none; }
+  .stage.now::before{ background:rgba(255,255,255,0.2); color:#fff; }
   @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } .steps{ grid-template-columns:1fr; } .hero{ padding-top:64px; } }
 </style>`;
 
@@ -236,33 +241,37 @@ write('/', shell({
   <section class="hero">
     <div class="wrap">
       <span class="eyebrow">For photographers and videographers</span>
-      <h1>Every drive.<br><span class="grad">Every client.</span></h1>
-      <p class="sub">Ateron catalogues every hard drive you own and tracks every client’s project — so you always know where a shoot is, and what’s left to deliver.</p>
-      <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
-      <div class="note">${TRIAL_DAYS}-day free trial · Windows and Mac · no card needed</div>
+      <div class="top">
+        <h1>Every drive.<br><span class="grad">Every client.</span></h1>
+        <div>
+          <p class="sub">Ateron catalogues every hard drive you own and tracks every client’s project — so you always know where a shoot is, and what’s left to deliver.</p>
+          <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
+          <div class="note">${TRIAL_DAYS}-day free trial · Windows and Mac · no card needed</div>
+        </div>
+      </div>
     </div>
-    <div class="shot">${OVERVIEW}</div>
+    <div class="shot wrap-wide">${OVERVIEW}</div>
     <div class="hero-fade"></div>
   </section>
 
   <section class="section alt" id="features">
     <div class="wrap-wide">
-      <div class="section-head"><h2>Your studio’s memory.<br>Organised.</h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
+      <div class="section-head"><h2>Your studio’s memory, <span class="grad">organised.</span></h2><p>No more plugging in drive after drive to find last year’s wedding. No more messages asking where an album stands.</p></div>
       <div class="grid-4">${featureCards(FEATURES)}</div>
-      <p style="text-align:center; margin:40px 0 0"><a class="more" href="/features/">Explore all features</a></p>
+      <p style="margin:36px 0 0"><a class="more" href="/features/">Explore all features</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Library</span><h2>Find any shoot in seconds.<br><span class="grad">Even on unplugged drives.</span></h2><p>Type a client’s name. Ateron shows every folder on every drive — and which drive to take off the shelf.</p></div>
+      <div class="section-head"><span class="eyebrow">Library</span><h2>Find any shoot in seconds — <span class="grad">even on unplugged drives.</span></h2><p>Type a client’s name. Ateron shows every folder on every drive — and which drive to take off the shelf.</p></div>
       <div class="shot">${LIBRARY}</div>
     </div>
   </section>
 
   <section class="section alt">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Clients</span><h2>From the first shoot<br>to the final album.</h2><p>Every client’s progress, stage by stage. Tick stages off as you go and see the whole studio at a glance.</p></div>
+      <div class="section-head"><span class="eyebrow">Clients</span><h2>From the first shoot to <span class="grad">the final album.</span></h2><p>Every client’s progress, stage by stage. Tick stages off as you go and see the whole studio at a glance.</p></div>
       <div class="stages" aria-label="Example stages of a client project">${STAGES.map((s, i) => `<span class="stage ${i < 3 ? 'done' : i === 3 ? 'now' : ''}">${s}</span>`).join('')}</div>
       <div class="shot" style="margin-top:48px">${CLIENTS}</div>
     </div>
@@ -283,15 +292,15 @@ write('/', shell({
   <section class="section dark">
     <div class="wrap-wide split">
       <div>
-        <span class="eyebrow" style="color:#B4A9FF">Privacy</span>
-        <h2>Your work stays yours.</h2>
+        <span class="eyebrow">Privacy</span>
+        <h2>Your work <span class="grad">stays yours.</span></h2>
         <p>Ateron reads folder names and sizes to build its catalogue. Your photos and videos never leave your drives.</p>
         <ul class="ticks">
           <li>Everything shared between your computers and phones is encrypted</li>
           <li>Cloud backups are locked with your own recovery code — not even we can read them</li>
           <li>An app passcode or Windows Hello keeps settings away from staff</li>
         </ul>
-        <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:#B4A9FF">Read our Privacy Policy</a></p>
+        <p style="margin-top:26px"><a class="more" href="/privacy/" style="color:var(--amber)">Read our Privacy Policy</a></p>
       </div>
       <div class="grid-2">
         <div class="card">${icon('eye')}<h3>Never opens your files</h3><p>Catalogues. Never copies.</p></div>
@@ -304,7 +313,7 @@ write('/', shell({
 
   <section class="section">
     <div class="wrap-wide">
-      <div class="section-head"><span class="eyebrow">Getting started</span><h2>Up and running in five minutes.</h2></div>
+      <div class="section-head"><span class="eyebrow">Getting started</span><h2>Up and running <span class="grad">in five minutes.</span></h2></div>
       <div class="steps">
         <div class="card"><h3>Install and plug in</h3><p>Install Ateron and connect your drives. Each is catalogued on its own — folders, sizes, file counts.</p></div>
         <div class="card"><h3>Add your clients</h3><p>Give each client a card and tick off stages as you go — selection, HDD copy, edits, videos, album, delivery.</p></div>
@@ -314,10 +323,10 @@ write('/', shell({
   </section>
 
   <section class="section alt">
-    <div class="wrap">
-      <div class="section-head"><h2>Questions.</h2></div>
+    <div class="wrap-wide">
+      <div class="section-head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
       ${faqList(FAQS.slice(0, 5))}
-      <p style="text-align:center; margin:32px 0 0"><a class="more" href="/faq/">All questions</a></p>
+      <p style="margin:32px 0 0"><a class="more" href="/faq/">All questions</a></p>
     </div>
   </section>
 ${ctaBand()}`,
@@ -335,7 +344,7 @@ write('/features/', shell({
   title: 'Features — Ateron',
   description: 'Drive catalogue, search across unplugged drives, client workflow tracking, a free phone app for your team, Team Log, encrypted cloud backup.',
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Features</span><h1>Everything a busy studio needs.</h1><p>Built for photographers and videographers with more drives than shelves and more clients than hours.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Features</span><h1>Everything a busy studio <span class="grad">needs.</span></h1><p>Built for photographers and videographers with more drives than shelves and more clients than hours.</p></header>
   <section class="section" style="padding-top:0"><div class="wrap-wide"><div class="shot">${OVERVIEW}</div></div></section>
   <section class="section alt"><div class="wrap-wide">
     <div class="section-head"><h2>Drives and library.</h2></div>
@@ -355,9 +364,9 @@ ${ctaBand()}`,
 // ─── Download ──────────────────────────────────────────────────────────────
 const dlStyle = `<style>
   .dl{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  .dl .card{ text-align:center; padding:48px 32px; display:grid; gap:14px; justify-items:center; }
-  .dl .card .icon svg{ stroke:var(--ink); width:40px; height:40px; }
-  .dl h2{ font-size:32px; font-weight:600; letter-spacing:-0.03em; }
+  .dl .card{ padding:40px 34px; display:grid; gap:14px; justify-items:start; }
+  .dl .card .icon{ width:56px; height:56px; } .dl .card .icon svg{ width:30px; height:30px; }
+  .dl h2{ font-size:34px; }
   .dl ul{ list-style:none; margin:0; padding:0; color:var(--ink-3); font-size:15px; }
   .shots{ display:grid; grid-template-columns:1fr 1fr; gap:28px; max-width:900px; margin:0 auto; }
   .ss{ border-radius:8px; overflow:hidden; background:#0067C0; color:#fff; font-family:'Segoe UI', var(--font); letter-spacing:0; box-shadow:0 24px 50px -24px rgba(0,0,0,0.45); }
@@ -368,8 +377,8 @@ const dlStyle = `<style>
   .ss .hl{ outline:2.5px solid #FFD60A; outline-offset:4px; border-radius:2px; }
   .ss .foot{ margin-top:auto; display:flex; justify-content:flex-end; gap:8px; }
   .ss .b{ border:1px solid rgba(255,255,255,0.9); padding:6px 18px; font-size:12.5px; }
-  .step-n{ font-size:15px; font-weight:600; color:var(--ink); margin:0 0 12px; }
-  .store{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .step-n{ font-size:13px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin:0 0 12px; }
+  .store{ display:flex; gap:12px; flex-wrap:wrap; }
   @media (max-width: 800px){ .dl, .shots{ grid-template-columns:1fr; } }
 </style>`;
 write('/download/', shell({
@@ -378,7 +387,7 @@ write('/download/', shell({
   description: `Download Ateron for Windows or Mac. Every feature free for ${TRIAL_DAYS} days, no card needed.`,
   extraHead: dlStyle,
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature,<br><span class="grad">free for ${TRIAL_DAYS} days.</span></h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature, <span class="grad">free for ${TRIAL_DAYS} days.</span></h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap dl">
       <div class="card" id="windows">
@@ -404,7 +413,7 @@ write('/download/', shell({
         <a class="btn btn-primary" href="#" aria-disabled="true">App Store</a>
         <a class="btn btn-primary" href="#" aria-disabled="true">Google Play</a>
       </div>
-      <p class="small" style="text-align:center; margin:16px 0 0">${fill('[store links once the apps are published]')}</p>
+      <p class="small" style="margin:16px 0 0">${fill('[store links once the apps are published]')}</p>
     </div>
   </section>
   <section class="section" id="windows-help">
@@ -437,10 +446,10 @@ ${ctaBand('Questions before you install?', 'Read the <a href="/faq/">FAQ</a> or 
 // ─── Pricing ───────────────────────────────────────────────────────────────
 const priceStyle = `<style>
   .plans{ display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; align-items:stretch; }
-  .plan{ border-radius:var(--radius); padding:32px 26px; background:var(--tile); display:flex; flex-direction:column; gap:8px; }
-  .plan.best{ background:#fff; box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(91,75,219,0.45); }
-  .plan h3{ font-size:24px; font-weight:600; letter-spacing:-0.02em; }
-  .plan .price{ font-size:40px; font-weight:700; letter-spacing:-0.04em; color:var(--ink); line-height:1.1; margin-top:6px; }
+  .plan{ border-radius:var(--radius); padding:32px 26px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+  .plan.best{ background:var(--card); box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(79,63,209,0.45); }
+  .plan h3{ font-size:20px; }
+  .plan .price{ font-family:var(--serif); font-size:44px; font-weight:500; letter-spacing:-0.02em; color:var(--ink); line-height:1.1; margin-top:6px; }
   .plan .per{ font-size:14px; color:var(--ink-3); }
   .plan ul{ list-style:none; padding:0; margin:18px 0 22px; display:grid; gap:10px; font-size:15px; color:var(--ink-2); }
   .plan li{ padding-left:24px; position:relative; }
@@ -448,7 +457,7 @@ const priceStyle = `<style>
   .plan li.no{ color:var(--ink-4); }
   .plan li.no::before{ border:none; width:10px; height:2px; background:var(--ink-4); transform:none; top:10px; }
   .plan .btn{ margin-top:auto; }
-  .ribbon{ align-self:flex-start; font-size:12px; font-weight:600; color:var(--accent); }
+  .ribbon{ align-self:flex-start; font-size:11.5px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#fff; background:var(--accent); padding:4px 9px; border-radius:6px; }
   @media (max-width: 1000px){ .plans{ grid-template-columns:1fr 1fr; } }
   @media (max-width: 600px){ .plans{ grid-template-columns:1fr; } }
 </style>`;
@@ -459,7 +468,7 @@ write('/pricing/', shell({
   description: `Ateron plans for single photographers and studios. Try every feature free for ${TRIAL_DAYS} days; full refund within ${REFUND_DAYS} days.`,
   extraHead: priceStyle,
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing.<br><span class="grad">Made for Indian studios.</span></h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing, <span class="grad">made for Indian studios.</span></h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
       <div class="plans">
@@ -468,7 +477,7 @@ write('/pricing/', shell({
         ${plan({ best: true, name: fill('Studio'), price: fill('₹ —'), per: fill('[first year, then ₹ —/year]'), items: ['2 computers (Main + Companion)', 'Everything in Solo', 'Phone app for ' + fill('[5]') + ' team members', 'Team Log', 'Encrypted cloud backup', 'Email and WhatsApp support'], href: '#', cta: 'Buy Studio' })}
         ${plan({ name: fill('Studio Plus'), price: fill('₹ —'), per: fill('[first year, then ₹ —/year]'), items: [fill('[4]') + ' computers', 'Everything in Studio', 'Phone app for ' + fill('[15]') + ' team members', 'Priority support and setup help'], href: '#', cta: 'Buy Studio Plus' })}
       </div>
-      <p class="small" style="text-align:center; margin:28px auto 0; max-width:640px">Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay. Your licence arrives by email within minutes — see our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. ${fill('[Buy buttons link to Razorpay once the account is approved]')}</p>
+      <p class="small" style="margin:28px 0 0; max-width:720px">Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay. Your licence arrives by email within minutes — see our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. ${fill('[Buy buttons link to Razorpay once the account is approved]')}</p>
     </div>
   </section>
   <section class="section alt">
@@ -485,7 +494,7 @@ write('/faq/', shell({
   title: 'FAQ — Ateron',
   description: 'Answers about Ateron: what it uploads (not your photos), working offline, security, the free trial, Windows install warning, refunds and payments.',
   body: `
-  <header class="page-head wrap"><span class="eyebrow">FAQ</span><h1>Questions? Answered.</h1><p>Can’t find yours? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">FAQ</span><h1>Questions, <span class="grad">answered.</span></h1><p>Can’t find yours? Write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></header>
   <section class="section" style="padding-top:0"><div class="wrap">${faqList(FAQS)}</div></section>
 ${ctaBand()}`,
 }));
