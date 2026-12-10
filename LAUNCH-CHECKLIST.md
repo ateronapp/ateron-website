@@ -49,6 +49,13 @@ once it's decided. Started 2026-12-10.
 | [ ] | 24 | Phone screenshots (same made-up studio) | |
 | [ ] | 25 | Minimum iPhone and Android versions (Claude finds these) | |
 
+## F. Email (support@ateron.in) — owner will do later
+
+- [x] Forwarding to Gmail works (checked 2026-12-10; testing from the same Gmail hides the copy — use another address to test)
+- [ ] Add the DKIM signature in Hostinger (Emails → ateron.in → DNS / Email authentication → Fix). Without it, replies from support@ may land in Spam. Claude can verify it once added
+- [ ] Gmail "Send mail as" support@ateron.in via smtp.hostinger.com, port 465, SSL, untick "Treat as an alias"; choose "Reply from the same address the message was sent to"
+- [ ] Every few months: clear old mail in Hostinger webmail (the forwarded originals stay there and the mailbox has a size limit)
+
 ## E. Later (not now)
 
 - [ ] A **Products** menu for other Ateron products (e.g. SmartAlbum, Cloud Selection Platform)
