@@ -1,0 +1,59 @@
+# ateron.in — launch checklist (the yellow boxes)
+
+Everything still marked in yellow on the new website, grouped so we can go
+through it one by one. Tick an item (`[x]`) and write the answer next to it
+once it's decided. Started 2026-12-10.
+
+## A. Business identity (legally required; Razorpay checks these)
+
+| Done | # | What is needed | Appears on | Suggestion / note | Answer |
+|---|---|---|---|---|---|
+| [ ] | 1 | Legal name of the seller | Terms, Contact, Privacy | Until a company is registered: "Srikanth Jasti, trading as Ateron" | |
+| [ ] | 2 | Business address (street, city, state, PIN) | Terms, Contact, Privacy | Must match the Razorpay / PAN address | |
+| [ ] | 3 | City for legal disputes | Terms | Usually your own city | |
+| [ ] | 4 | GST number, or "not registered" | Contact, Pricing, Terms | If not registered, remove the line and show prices without GST | |
+| [ ] | 5 | Phone / WhatsApp number | Contact | Or "email only" | |
+| [ ] | 6 | Support hours | Contact | e.g. Mon–Sat, 10 am–6 pm IST | |
+| [ ] | 7 | Reply time we promise | Contact, Terms | Drafted as 2 working days | |
+| [ ] | 8 | Date the Terms and Refund pages take effect | Terms, Refund | The launch date | |
+
+## B. Plans and prices
+
+| Done | # | What is needed | Note | Answer |
+|---|---|---|---|---|
+| [ ] | 9 | Plan names (Solo / Studio / Studio Plus, or others) | Or only 2 plans at launch | |
+| [ ] | 10 | Price of each plan (₹) | Discussed lower prices for Indian studios | |
+| [ ] | 11 | One-time or yearly, per plan | Idea so far: Solo one-time; Studio plans with a yearly renewal | |
+| [ ] | 12 | Prices include GST, or plus GST | Depends on item 4 | |
+| [ ] | 13 | Computers per plan | Drafted as 1 / 2 / 4 | |
+| [ ] | 14 | Phones per plan | Drafted as 0 / 5 / 15 | |
+| [ ] | 15 | What happens if a yearly plan isn't renewed | Suggested: the app keeps working; cloud backup and phone access away from the studio stop | |
+
+## C. Waiting on something (not on information)
+
+| Done | # | Item | Waiting for |
+|---|---|---|---|
+| [ ] | 16 | Buy buttons | Razorpay account approval |
+| [ ] | 17 | Mac download button | Uploading the signed Mac installer (with the Mac session) |
+| [ ] | 18 | App Store / Google Play links | The phone app being published in the stores |
+| [ ] | 19 | Mac screenshots | The Mac session (message ready to paste) |
+
+## D. AMC — Ateron Mobile Client (the phone app) page
+
+| Done | # | What is needed | Answer |
+|---|---|---|---|
+| [ ] | 20 | Name on the stores: "Ateron Mobile Client", "AMC", or just "Ateron" | |
+| [ ] | 21 | Who it's for: assistants, editors, the owner on the go? | |
+| [ ] | 22 | Free for everyone, or only with Studio plans? | |
+| [ ] | 23 | Main things it does (Claude drafts from the app, owner confirms) | |
+| [ ] | 24 | Phone screenshots (same made-up studio) | |
+| [ ] | 25 | Minimum iPhone and Android versions (Claude finds these) | |
+
+## E. Later (not now)
+
+- [ ] A **Products** menu for other Ateron products (e.g. SmartAlbum, Cloud Selection Platform)
+- [ ] **"Ateron for all"**, the long-term vision page
+- [ ] Decide the background: **white** or **cream** (sample: `tools/white-preview-sample.html`)
+- [ ] Final review, then **"take off the curtain"** (make it live)
+
+Goal: **100 users within 3 months of public release.**
