@@ -35,7 +35,7 @@ once it's decided. Started 2026-12-10.
 |---|---|---|---|
 | [ ] | 16 | Buy buttons | Razorpay account approval |
 | [ ] | 17 | Mac download button | Uploading the signed Mac installer (with the Mac session) |
-| [ ] | 18 | App Store / Google Play links | The phone app being published in the stores |
+| [ ] | 18 | App Store / Google Play links | App Store DONE 2026-12-20 ("Ateron Client", id6844452218, on Download page); Google Play still waiting |
 | [x] | 19 | Mac screenshots | Done 2026-12-10 (Mac session, commit 6997c30); Windows/Mac switch live on the launch site |
 
 ## D. AMC — Ateron Mobile Client (the phone app) page
@@ -47,7 +47,7 @@ once it's decided. Started 2026-12-10.
 | [ ] | 22 | Free for everyone, or only with Studio plans? | |
 | [ ] | 23 | Main things it does (Claude drafts from the app, owner confirms) | |
 | [ ] | 24 | Phone screenshots (same made-up studio) | |
-| [ ] | 25 | Minimum iPhone and Android versions (Claude finds these) | |
+| [ ] | 25 | Minimum iPhone and Android versions (Claude finds these) | iPhone: iOS 15 or later (App Store). Android: to check |
 
 ## F. Email (support@ateron.in) — owner will do later
 

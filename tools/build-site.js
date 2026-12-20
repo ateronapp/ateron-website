@@ -16,6 +16,9 @@ const WIN_URL = `https://ateron-licensing.web.app/updates/windows/AteronSetup-${
 const WIN_SIZE = '77 MB';
 const MAC_VERSION = '1.5.0';
 const MAC_URL = `https://ateron-licensing.web.app/updates/mac/AteronBeta-${MAC_VERSION}.dmg`;
+// Phone app (AMC). Set ANDROID_URL once it is on Google Play.
+const IOS_URL = 'https://apps.apple.com/app/id6844452218'; // "Ateron Client", live since 2026-12-19
+const ANDROID_URL = '';
 const MAC_READY = false; // set true once the signed DMG is uploaded to Hosting
 const TRIAL_DAYS = 90;
 const REFUND_DAYS = 7;
@@ -407,10 +410,10 @@ write('/download/', shell({
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">For your team</span><h2>The free phone app.</h2><p>Your team installs it and pairs it with your computer using a code you show them.</p></div>
       <div class="store">
-        <a class="btn btn-primary" href="#" aria-disabled="true">App Store</a>
-        <a class="btn btn-primary" href="#" aria-disabled="true">Google Play</a>
+        <a class="btn btn-primary" href="${IOS_URL}" target="_blank" rel="noopener">Download on the App Store</a>
+        ${ANDROID_URL ? `<a class="btn btn-primary" href="${ANDROID_URL}" target="_blank" rel="noopener">Get it on Google Play</a>` : '<a class="btn btn-primary" href="#" aria-disabled="true">Google Play — coming soon</a>'}
       </div>
-      <p class="small" style="margin:16px 0 0">${fill('[store links once the apps are published]')}</p>
+      <p class="small" style="margin:16px 0 0">Search for “Ateron Client”. iPhone and iPad with iOS 15 or later.${ANDROID_URL ? ' Android phones too.' : ' Android is coming soon.'}</p>
     </div>
   </section>
   <section class="section" id="windows-help">
