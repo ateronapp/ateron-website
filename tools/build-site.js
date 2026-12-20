@@ -21,12 +21,11 @@ const TRIAL_DAYS = 90;
 const REFUND_DAYS = 7;
 
 const fill = (t) => `<mark class="fill">${t}</mark>`;
-const LEGAL = fill('[Legal name — e.g. Srikanth Jasti, trading as Ateron]');
+const LEGAL = 'Ateron';
 const ADDRESS = fill('[Business address, city, state, PIN]');
-const PHONE = fill('[+91 phone / WhatsApp]');
-const HOURS = fill('[Mon–Sat, 10 am–6 pm IST]');
-const REPLY = fill('[2 working days]');
-const EFFECTIVE = fill('[date these go live]');
+const HOURS = 'Monday to Friday, 10 am – 6 pm IST';
+const REPLY = '2 working days';
+const EFFECTIVE = fill('[launch day — filled in when the site goes live]');
 
 // ─── Icons (inline SVG, stroke style) ──────────────────────────────────────
 const I = {
@@ -471,7 +470,7 @@ write('/pricing/', shell({
     <div class="wrap-wide">
       <div class="plans">
         ${plan({ name: 'Free trial', price: '₹0', per: `${TRIAL_DAYS} days, every feature`, items: ['Everything in Studio Plus', 'No card needed', 'Read-only after the trial — nothing is deleted'], href: '/download/', cta: 'Download free' })}
-        ${plan({ name: fill('Solo'), price: fill('₹ —'), per: fill('[one-time] · [incl./+ GST]'), items: ['1 computer', 'Drive catalogue and search', 'Client workflow tracking', 'Local backups', '-Phone app for your team', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
+        ${plan({ name: fill('Solo'), price: fill('₹ —'), per: fill('[one-time]'), items: ['1 computer', 'Drive catalogue and search', 'Client workflow tracking', 'Local backups', '-Phone app for your team', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
         ${plan({ best: true, name: fill('Studio'), price: fill('₹ —'), per: fill('[first year, then ₹ —/year]'), items: ['2 computers (Main + Companion)', 'Everything in Solo', 'Phone app for ' + fill('[5]') + ' team members', 'Team Log', 'Encrypted cloud backup', 'Email and WhatsApp support'], href: '#', cta: 'Buy Studio' })}
         ${plan({ name: fill('Studio Plus'), price: fill('₹ —'), per: fill('[first year, then ₹ —/year]'), items: [fill('[4]') + ' computers', 'Everything in Studio', 'Phone app for ' + fill('[15]') + ' team members', 'Priority support and setup help'], href: '#', cta: 'Buy Studio Plus' })}
       </div>
@@ -511,14 +510,14 @@ doc('/terms/', 'Terms', 'Terms of Sale and Use', 'The terms for buying and using
     <section><h2>1. Who sells Ateron</h2><p>Ateron is sold by ${LEGAL}, ${ADDRESS}, India ("we", "us"). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
     <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows (see <a href="/pricing/">Pricing</a>). The phone app is free and works with a licensed computer. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
     <section><h2>3. Free trial</h2><p>You can try Ateron free for ${TRIAL_DAYS} days before buying. No payment details are needed for the trial.</p></section>
-    <section><h2>4. Prices and payment</h2><ul><li>Prices are shown in Indian rupees (₹) on the <a href="/pricing/">Pricing</a> page and ${fill('[include / do not include]')} GST.</li><li>Payments are processed securely by Razorpay (UPI, cards, net banking and wallets). We never see or store your card or bank details.</li><li>${fill('[One-time plans: you pay once. Yearly plans: renew each year unless you cancel; if you don’t renew, the desktop app keeps working but cloud backup and the phone app away from the studio stop until you renew.]')}</li></ul></section>
+    <section><h2>4. Prices and payment</h2><ul><li>Prices are shown in Indian rupees (₹) on the <a href="/pricing/">Pricing</a> page.</li><li>Payments are processed securely by Razorpay (UPI, cards, net banking and wallets). We never see or store your card or bank details.</li><li>${fill('[One-time plans: you pay once. Yearly plans: renew each year unless you cancel; if you don’t renew, the desktop app keeps working but cloud backup and the phone app away from the studio stop until you renew.]')}</li></ul></section>
     <section><h2>5. Delivery</h2><p>Ateron is delivered digitally — nothing is shipped. Right after your payment succeeds, we email your licence to the address you paid with, usually within a few minutes. To activate, open Ateron and choose "Log In with Email" (or enter the licence key from the email). If the email hasn’t arrived within 24 hours, check your spam folder and then write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
     <section><h2>6. Refunds</h2><p>You can get a full refund within ${REFUND_DAYS} days of purchase — see our <a href="/refund/">Refund Policy</a>.</p></section>
     <section><h2>7. Your data</h2><p>Ateron catalogues your drives and tracks your client projects; it never uploads your photos or videos. What we collect, why and your rights are explained in our <a href="/privacy/">Privacy Policy</a>. You are responsible for the client information you enter and for keeping your own backups of your drives.</p></section>
     <section><h2>8. Updates and support</h2><p>We fix problems and release updates from time to time; Ateron can update itself. Support is by email at <a href="mailto:${EMAIL}">${EMAIL}</a>, and we aim to reply within ${REPLY}.</p></section>
     <section><h2>9. Ending a licence</h2><p>We may cancel a licence that is used against these terms (for example, shared outside your studio or with its checks removed). If we stop selling Ateron, your licence keeps working on the computers it is active on.</p></section>
     <section><h2>10. No warranty and our liability</h2><p>Ateron is provided "as is". To the fullest extent the law allows, we are not liable for indirect or consequential losses, and our total liability for any claim is limited to what you paid for your licence in the 12 months before the claim. Nothing here limits rights you have under the Consumer Protection Act, 2019 that cannot be limited.</p></section>
-    <section><h2>11. Law and disputes</h2><p>These terms are governed by the laws of India. Disputes go to the courts of ${fill('[City]')}. Please contact us first — most problems are solved quickly by email.</p></section>`);
+    <section><h2>11. Law and disputes</h2><p>These terms are governed by the laws of India. Disputes go to the courts of Hyderabad, Telangana. Please contact us first — most problems are solved quickly by email.</p></section>`);
 
 doc('/refund/', 'Refunds', 'Refund and Cancellation Policy', `Ateron refunds: a full refund within ${REFUND_DAYS} days of purchase, how to ask, and how long it takes.`,
   `<p>If Ateron isn’t right for you, you get a full refund within ${REFUND_DAYS} days of buying it. No questions asked.</p>`, `
@@ -529,10 +528,10 @@ doc('/refund/', 'Refunds', 'Refund and Cancellation Policy', `Ateron refunds: a 
     <section><h2>Cancelling</h2><p>${fill('[One-time purchases: there is nothing to cancel — you are never charged again. Yearly plans: cancel any time before your renewal date by emailing us; you keep access until the end of the period you paid for.]')}</p></section>
     <section><h2>Questions</h2><p>Email <a href="mailto:${EMAIL}">${EMAIL}</a>. See also our <a href="/terms/">Terms of Sale</a>.</p></section>`);
 
-doc('/contact/', 'Contact', 'Contact Us', 'How to reach Ateron: email, phone and business address.',
+doc('/contact/', 'Contact', 'Contact Us', 'How to reach Ateron: email, support hours and business address.',
   `<p>We’re a small team and we read every message.</p>`, `
-    <section><h2>Support and sales</h2><ul><li><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a> — we aim to reply within ${REPLY}.</li><li><strong>Phone / WhatsApp:</strong> ${PHONE} (${HOURS})</li></ul></section>
-    <section><h2>Business details</h2><ul><li><strong>Business:</strong> ${LEGAL}</li><li><strong>Address:</strong> ${ADDRESS}, India</li><li><strong>GSTIN:</strong> ${fill('[if registered — otherwise remove this line]')}</li></ul></section>
+    <section><h2>Support and sales</h2><ul><li><strong>Email:</strong> <a href="mailto:${EMAIL}">${EMAIL}</a> — we aim to reply within ${REPLY}.</li><li><strong>Support hours:</strong> ${HOURS}</li></ul></section>
+    <section><h2>Business details</h2><ul><li><strong>Business:</strong> ${LEGAL}</li><li><strong>Address:</strong> ${ADDRESS}, India</li></ul></section>
     <section><h2>Privacy and complaints</h2><p>For privacy requests and complaints, our Grievance Officer is reachable at <a href="mailto:${EMAIL}">${EMAIL}</a> — see our <a href="/privacy/">Privacy Policy</a>.</p></section>`);
 
 // Privacy: the live policy's own text (kept in tools/privacy-body.html), in the new layout.

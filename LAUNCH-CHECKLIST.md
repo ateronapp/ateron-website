@@ -8,14 +8,14 @@ once it's decided. Started 2026-12-10.
 
 | Done | # | What is needed | Appears on | Suggestion / note | Answer |
 |---|---|---|---|---|---|
-| [ ] | 1 | Legal name of the seller | Terms, Contact, Privacy | Until a company is registered: "Srikanth Jasti, trading as Ateron" | |
+| [x] | 1 | Legal name of the seller | Terms, Contact, Privacy | Until a company is registered: "Srikanth Jasti, trading as Ateron" | Ateron (owner’s choice 2026-12-20) |
 | [ ] | 2 | Business address (street, city, state, PIN) | Terms, Contact, Privacy | Must match the Razorpay / PAN address | |
-| [ ] | 3 | City for legal disputes | Terms | Usually your own city | |
-| [ ] | 4 | GST number, or "not registered" | Contact, Pricing, Terms | If not registered, remove the line and show prices without GST | |
-| [ ] | 5 | Phone / WhatsApp number | Contact | Or "email only" | |
-| [ ] | 6 | Support hours | Contact | e.g. Mon–Sat, 10 am–6 pm IST | |
-| [ ] | 7 | Reply time we promise | Contact, Terms | Drafted as 2 working days | |
-| [ ] | 8 | Date the Terms and Refund pages take effect | Terms, Refund | The launch date | |
+| [x] | 3 | City for legal disputes | Terms | Usually your own city | Hyderabad, Telangana |
+| [x] | 4 | GST number, or "not registered" | Contact, Pricing, Terms | If not registered, remove the line and show prices without GST | Not mentioned for now — GST line removed |
+| [x] | 5 | Phone / WhatsApp number | Contact | Or "email only" | Email only — no phone on the site |
+| [x] | 6 | Support hours | Contact | e.g. Mon–Sat, 10 am–6 pm IST | Monday to Friday, 10 am – 6 pm IST |
+| [x] | 7 | Reply time we promise | Contact, Terms | Drafted as 2 working days | 2 working days |
+| [ ] | 8 | Date the Terms and Refund pages take effect | Terms, Refund | The launch date | Launch day — fill in at go-live |
 
 ## B. Plans and prices
 
