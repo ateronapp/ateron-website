@@ -378,7 +378,16 @@ const PHONE_FEATURES = [
   ['lock', 'Private and locked', 'Everything is encrypted, and the app locks with a passcode, Face ID or fingerprint.'],
   ['eye', 'Try it before you connect', 'Demo mode opens a sample studio, so anyone can look around first.'],
 ];
-const phoneShots = fs.readdirSync(IMG_DIR).filter((n) => /^phone-.+\.png$/.test(n)).sort();
+const PHONE_ORDER = {
+  home: ['Home: drives, clients, total size and quick access', 0],
+  drives: ['Drives: free space on each drive, with a nearly-full warning', 1],
+  library: ['Library: every shoot on every drive, searchable', 2],
+  workflow: ['A client’s progress: folders, delivery and production stages', 3],
+  filters: ['Filters: every client at a chosen stage', 4],
+};
+const phoneShots = fs.readdirSync(IMG_DIR).filter((n) => /^phone-.+\.png$/.test(n))
+  .map((n) => { const [alt, i] = PHONE_ORDER[n.slice(6, -4)] || ['Ateron Client', 99]; return { n, alt, i }; })
+  .sort((a, b) => a.i - b.i || a.n.localeCompare(b.n));
 const phoneStyle = `<style>
   .pshots{ display:flex; gap:22px; overflow-x:auto; padding:4px 2px 18px; }
   .pshots img{ width:230px; height:auto; flex:0 0 auto; border-radius:28px; box-shadow:0 24px 50px -24px rgba(0,0,0,0.45); }
@@ -399,7 +408,7 @@ write('/phone-app/', shell({
   body: `
   <header class="page-head wrap"><span class="eyebrow">Phone app</span><h1>Ateron Client. Your studio, in everyone’s pocket.</h1><p>For everyone in the studio: the owner, assistants and editors. Check drives, find a shoot and update a client’s progress from your phone, in the studio or on location.</p>${storeButtons()}</header>
   <section class="section" style="padding-top:0"><div class="wrap-wide">
-    ${phoneShots.length ? `<div class="pshots">${phoneShots.map((n) => `<img src="/assets/img/${n}" alt="Ateron Client on a phone (sample studio)" loading="lazy" decoding="async">`).join('')}</div>` : `<p>${fill('[phone screenshots from the app’s demo mode — coming from the Mac session]')}</p>`}
+    ${phoneShots.length ? `<div class="pshots">${phoneShots.map(({ n, alt }) => `<img src="/assets/img/${n}" width="1206" height="2622" alt="Ateron Client — ${alt} (sample studio)" loading="lazy" decoding="async">`).join('')}</div>` : `<p>${fill('[phone screenshots from the app’s demo mode — coming from the Mac session]')}</p>`}
   </div></section>
   <section class="section alt"><div class="wrap-wide">
     <div class="section-head"><h2>What it does.</h2></div>

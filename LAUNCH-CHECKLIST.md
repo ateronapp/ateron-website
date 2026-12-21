@@ -46,7 +46,7 @@ once it's decided. Started 2026-12-10.
 | [x] | 21 | Who it's for: assistants, editors, the owner on the go? | Everyone in the studio |
 | [x] | 22 | Free for everyone, or only with Studio plans? | Free download; connects on Studio / Studio Plus plans (and the trial) |
 | [x] | 23 | Main things it does (Claude drafts from the app, owner confirms) | 8 features drafted from the app (Windows session) — owner to confirm on /phone-app/ |
-| [ ] | 24 | Phone screenshots (same made-up studio) | |
+| [x] | 24 | Phone screenshots (same made-up studio) | Done 2026-12-21: 5 shots from the Mac session (b5fdc03) on /phone-app/ |
 | [x] | 25 | Minimum iPhone and Android versions (Claude finds these) | iOS 15 or later; Android 7.0 or later (minSdk 24) |
 
 ## F. Email (support@ateron.in) — owner will do later
