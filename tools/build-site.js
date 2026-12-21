@@ -51,7 +51,7 @@ const icon = (k) => `<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 
 
 // ─── Shell: head, top bar, footer ──────────────────────────────────────────
 const NAV = [
-  ['/features/', 'Features'], ['/pricing/', 'Pricing'], ['/download/', 'Download'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'],
+  ['/features/', 'Features'], ['/phone-app/', 'Phone app'], ['/pricing/', 'Pricing'], ['/download/', 'Download'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'],
 ];
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237B6CF0'/%3E%3Cstop offset='1' stop-color='%234A3BC4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E";
 
@@ -139,7 +139,7 @@ const FEATURES = [
   ['drive', 'Every drive, catalogued', 'Plug a drive in and Ateron reads its folders, sizes and file counts automatically. It never opens or copies your photos and videos.'],
   ['search', 'Find any shoot in seconds', 'Search every folder on every drive at once, including drives sitting unplugged on the shelf.'],
   ['flow', 'Track every client', 'Selection link, HDD copy, edits, videos, album and delivery. See where each project stands at a glance.'],
-  ['phone', 'Your team, on their phones', 'Assistants and editors update a project’s progress from the free phone app, in the studio or on location.'],
+  ['phone', 'Your team, on their phones', 'Assistants and editors update a project’s progress from the Ateron Client phone app, in the studio or on location.'],
   ['log', 'Know who changed what', 'The Team Log records every change your team makes: who, what, which client and when.'],
   ['pair', 'A second studio computer', 'Studio plans add a Companion computer that shows the same clients and drives as your main one.'],
   ['cloud', 'Encrypted cloud backup', 'Ateron’s records are backed up online, locked with your studio’s own recovery code. Nobody else can read them, including us.'],
@@ -158,9 +158,9 @@ const FAQS = [
   ['Do I need the internet?', `<p>Not for everyday use — the catalogue, search and client tracking all work offline. Ateron checks your licence online every few days (it keeps working for 30 days without a connection), and the internet is needed for cloud backup and for the phone app when your team is away from the studio.</p>`],
   ['Is my studio’s data safe?', `<p>Yes. Traffic between your computers and phones is encrypted, and the copy your phones read from the cloud and your cloud backups are encrypted on your own computer with keys only your devices hold — neither we nor Google can read them. See our <a href="/privacy/">Privacy Policy</a>.</p>`],
   [`What happens after the ${TRIAL_DAYS}-day trial?`, `<p>If you don’t buy, Ateron switches to read-only: you can still look up every drive and client, but not change anything. Nothing is deleted. Buy any time to unlock it again.</p>`],
-  ['Which computers does it run on?', `<p>Windows 10 or 11 (64-bit), and Macs with macOS 14 Sonoma or later. The phone app is for iPhone and Android.</p>`],
+  ['Which computers does it run on?', `<p>Windows 10 or 11 (64-bit), and Macs with macOS 14 Sonoma or later. The <a href="/phone-app/">Ateron Client</a> phone app is for iPhone (iOS 15 or later) and Android (7.0 or later).</p>`],
   ['Windows shows “Windows protected your PC”. Is it safe?', `<p>Yes. Windows shows this for new apps it hasn’t seen many times yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The <a href="/download/#windows-help">download page</a> shows exactly what to click.</p>`],
-  ['Can my staff use it?', `<p>Yes. On Studio plans your team installs the free phone app and pairs it with your main computer using a one-time code you show them. You can remove a phone at any time.</p>`],
+  ['Can my staff use it?', `<p>Yes. On Studio plans your team installs the <a href="/phone-app/">Ateron Client</a> phone app and pairs it with your main computer using a one-time code you show them. You can remove a phone at any time.</p>`],
   ['I’m getting a new computer. What do I do?', `<p>Install Ateron on the new computer and log in with the email you bought it with. If you use cloud backup, Ateron offers to bring all your data back — you’ll need your recovery code, or confirm by email if email recovery is on.</p>`],
   ['Can I get a refund?', `<p>Yes — a full refund within ${REFUND_DAYS} days of buying, no questions asked. See our <a href="/refund/">Refund Policy</a>.</p>`],
   ['How do I pay?', `<p>Securely through Razorpay with UPI, cards, net banking or wallets. Your licence arrives by email within minutes.</p>`],
@@ -282,7 +282,7 @@ write('/', shell({
       <div>
         <span class="eyebrow">Team Log</span>
         <h2>Your team updates progress from their phones.</h2>
-        <p>Assistants and editors use the free phone app to record what they\u2019ve done, on the studio Wi-Fi or on location. Every change shows up in the Team Log on your computer, with who did it and when.</p>
+        <p>Assistants and editors use the Ateron Client phone app to record what they\u2019ve done, on the studio Wi-Fi or on location. Every change shows up in the Team Log on your computer, with who did it and when.</p>
         <ul class="ticks"><li>Pairs with a one-time code shown on your computer</li><li>Works on the studio Wi-Fi and away from it</li><li>Remove a phone any time and it loses access at once</li></ul>
       </div>
       <div class="wide-shot">${TEAMLOG}</div>
@@ -317,7 +317,7 @@ write('/', shell({
       <div class="steps">
         <div class="card"><h3>Install and plug in</h3><p>Install Ateron and connect your drives. Each one is catalogued automatically: folders, sizes and file counts.</p></div>
         <div class="card"><h3>Add your clients</h3><p>Your shoot folders become client cards. Mark each stage as you go: selection, HDD copy, edits, videos, album, delivery.</p></div>
-        <div class="card"><h3>Bring in your team</h3><p>Your team pairs the free phone app and updates progress from anywhere. You see every change.</p></div>
+        <div class="card"><h3>Bring in your team</h3><p>Your team pairs the Ateron Client phone app and updates progress from anywhere. You see every change.</p></div>
       </div>
     </div>
   </section>
@@ -342,7 +342,7 @@ const MORE = [
 write('/features/', shell({
   route: '/features/',
   title: 'Features — Ateron',
-  description: 'Drive catalogue, search across unplugged drives, client workflow tracking, a free phone app for your team, Team Log, encrypted cloud backup.',
+  description: 'Drive catalogue, search across unplugged drives, client workflow tracking, a phone app for your team, Team Log, encrypted cloud backup.',
   body: `
   <header class="page-head wrap"><span class="eyebrow">Features</span><h1>Everything a busy studio needs.</h1><p>Built for photographers and videographers with more drives than shelves and more clients than hours.</p></header>
   <section class="section" style="padding-top:0"><div class="wrap-wide"><div class="shot">${DRIVES}</div></div></section>
@@ -357,6 +357,60 @@ write('/features/', shell({
   <section class="section alt"><div class="wrap-wide">
     <div class="section-head"><h2>Safe and private.</h2></div>
     <div class="grid-4">${featureCards([FEATURES[6], FEATURES[7], MORE[1], MORE[2]])}</div>
+  </div></section>
+${ctaBand()}`,
+}));
+
+
+// ─── Phone app (AMC = Ateron Client) ───────────────────────────────────────
+// Owner's answers 2026-12-21 (checklist D, relayed by the Windows session):
+// name "Ateron Client", for everyone in the studio, comes with Studio plans,
+// iOS 15+ / Android 7.0+ (minSdk 24). Features drafted from the app's screens;
+// owner confirms on the preview. Phone screenshots: any assets/img/phone-*.png
+// (from the app's demo mode, same sample studio) show automatically.
+const PHONE_FEATURES = [
+  ['drive', 'Drives at a glance', 'Every drive’s free space, a warning when one is nearly full, and what’s on each drive.'],
+  ['search', 'Find any shoot fast', 'Search the whole library from your phone, including drives that are unplugged.'],
+  ['flow', 'Client work, updated from anywhere', 'See where each client stands (editing, album, delivery and so on), change it and add a note. Every update goes into the Team Log with your name.'],
+  ['bell', '“What’s pending?” in one tap', 'Filter clients by stage, for example every album still waiting for approval.'],
+  ['wifi', 'In the studio and away', 'Works on the studio Wi-Fi, and through the secure cloud copy when you’re out or the main computer is off.'],
+  ['log', 'Your name on your work', 'Each person has a profile with their name, role and photo, so everyone knows who did what.'],
+  ['lock', 'Private and locked', 'Everything is encrypted, and the app locks with a passcode, Face ID or fingerprint.'],
+  ['eye', 'Try it before you connect', 'Demo mode opens a sample studio, so anyone can look around first.'],
+];
+const phoneShots = fs.readdirSync(IMG_DIR).filter((n) => /^phone-.+\.png$/.test(n)).sort();
+const phoneStyle = `<style>
+  .pshots{ display:flex; gap:22px; overflow-x:auto; padding:4px 2px 18px; }
+  .pshots img{ width:230px; height:auto; flex:0 0 auto; border-radius:28px; box-shadow:0 24px 50px -24px rgba(0,0,0,0.45); }
+  .facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .facts .card h3{ margin-top:0; }
+  .store{ display:flex; gap:12px; flex-wrap:wrap; }
+  @media (max-width: 800px){ .facts{ grid-template-columns:1fr; } }
+</style>`;
+const storeButtons = () => `<div class="store">
+        <a class="btn btn-primary" href="${IOS_URL}" target="_blank" rel="noopener">Download on the App Store</a>
+        ${ANDROID_URL ? `<a class="btn btn-primary" href="${ANDROID_URL}" target="_blank" rel="noopener">Get it on Google Play</a>` : '<a class="btn btn-primary" href="#" aria-disabled="true">Google Play — coming soon</a>'}
+      </div>`;
+write('/phone-app/', shell({
+  route: '/phone-app/',
+  title: 'Ateron Client — the phone app for your studio team',
+  description: 'Ateron Client lets everyone in your studio check drives, find shoots and update client work from their phone. iPhone and Android; comes with Studio plans.',
+  extraHead: phoneStyle,
+  body: `
+  <header class="page-head wrap"><span class="eyebrow">Phone app</span><h1>Ateron Client. Your studio, in everyone’s pocket.</h1><p>For everyone in the studio: the owner, assistants and editors. Check drives, find a shoot and update a client’s progress from your phone, in the studio or on location.</p>${storeButtons()}</header>
+  <section class="section" style="padding-top:0"><div class="wrap-wide">
+    ${phoneShots.length ? `<div class="pshots">${phoneShots.map((n) => `<img src="/assets/img/${n}" alt="Ateron Client on a phone (sample studio)" loading="lazy" decoding="async">`).join('')}</div>` : `<p>${fill('[phone screenshots from the app’s demo mode — coming from the Mac session]')}</p>`}
+  </div></section>
+  <section class="section alt"><div class="wrap-wide">
+    <div class="section-head"><h2>What it does.</h2></div>
+    <div class="grid-4">${featureCards(PHONE_FEATURES)}</div>
+  </div></section>
+  <section class="section"><div class="wrap-wide">
+    <div class="facts">
+      <div class="card"><h3>Comes with Studio plans</h3><p>The app is free to download. It connects to your studio on the Studio and Studio Plus plans, and during the free ${TRIAL_DAYS}-day trial. See <a href="/pricing/">Pricing</a> for how many phones each plan includes.</p></div>
+      <div class="card"><h3>Pair in a minute</h3><p>Install the app, then enter the one-time code your main computer shows. You can remove a phone at any time.</p></div>
+      <div class="card"><h3>Phones it runs on</h3><p>iPhone and iPad with iOS 15 or later. Android phones with Android 7.0 or later.</p></div>
+    </div>
   </div></section>
 ${ctaBand()}`,
 }));
@@ -408,7 +462,7 @@ write('/download/', shell({
   </section>
   <section class="section alt">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">For your team</span><h2>The free phone app.</h2><p>Your team installs it and pairs it with your computer using a code you show them.</p></div>
+      <div class="section-head"><span class="eyebrow">For your team</span><h2>Ateron Client, the phone app.</h2><p>Free to download. It connects to your studio on Studio and Studio Plus plans: your team installs it and pairs it with your computer using a code you show them. <a href="/phone-app/">See what it does</a>.</p></div>
       <div class="store">
         <a class="btn btn-primary" href="${IOS_URL}" target="_blank" rel="noopener">Download on the App Store</a>
         ${ANDROID_URL ? `<a class="btn btn-primary" href="${ANDROID_URL}" target="_blank" rel="noopener">Get it on Google Play</a>` : '<a class="btn btn-primary" href="#" aria-disabled="true">Google Play — coming soon</a>'}
@@ -511,7 +565,7 @@ doc('/terms/', 'Terms', 'Terms of Sale and Use', 'The terms for buying and using
   `<p>Effective ${EFFECTIVE} · Applies to purchases on ateron.in and to Ateron for Windows, Ateron for Mac and the Ateron phone app.</p>`, `
     <section><p class="lead">These terms cover buying an Ateron licence. The apps also show their own terms of use when you first open them; how Ateron handles your data is explained in our <a href="/privacy/">Privacy Policy</a>.</p></section>
     <section><h2>1. Who sells Ateron</h2><p>Ateron is sold by ${LEGAL}, ${ADDRESS}, India ("we", "us"). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
-    <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows (see <a href="/pricing/">Pricing</a>). The phone app is free and works with a licensed computer. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
+    <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows (see <a href="/pricing/">Pricing</a>). The Ateron Client phone app is free to download and connects to a computer on a Studio or Studio Plus plan. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
     <section><h2>3. Free trial</h2><p>You can try Ateron free for ${TRIAL_DAYS} days before buying. No payment details are needed for the trial.</p></section>
     <section><h2>4. Prices and payment</h2><ul><li>Prices are shown in Indian rupees (₹) on the <a href="/pricing/">Pricing</a> page.</li><li>Payments are processed securely by Razorpay (UPI, cards, net banking and wallets). We never see or store your card or bank details.</li><li>${fill('[One-time plans: you pay once. Yearly plans: renew each year unless you cancel; if you don’t renew, the desktop app keeps working but cloud backup and the phone app away from the studio stop until you renew.]')}</li></ul></section>
     <section><h2>5. Delivery</h2><p>Ateron is delivered digitally — nothing is shipped. Right after your payment succeeds, we email your licence to the address you paid with, usually within a few minutes. To activate, open Ateron and choose "Log In with Email" (or enter the licence key from the email). If the email hasn’t arrived within 24 hours, check your spam folder and then write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
@@ -548,7 +602,7 @@ write('/404.html', shell({
   body: `
   <header class="page-head wrap"><span class="eyebrow">404</span><h1>This page isn’t on any drive</h1><p style="margin:0 auto 28px">The link may be old or mistyped.</p><a class="btn btn-primary" href="/">Go to the home page</a></header>`,
 }));
-const routes = ['/', '/features/', '/pricing/', '/download/', '/faq/', '/contact/', '/terms/', '/refund/', '/privacy/'];
+const routes = ['/', '/features/', '/phone-app/', '/pricing/', '/download/', '/faq/', '/contact/', '/terms/', '/refund/', '/privacy/'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}
