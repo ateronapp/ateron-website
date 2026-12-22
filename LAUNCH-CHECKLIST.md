@@ -21,13 +21,25 @@ once it's decided. Started 2026-12-10.
 
 | Done | # | What is needed | Note | Answer |
 |---|---|---|---|---|
-| [ ] | 9 | Plan names (Solo / Studio / Studio Plus, or others) | Or only 2 plans at launch | |
+| [x] | 9 | Plan names (Solo / Studio / Studio Plus, or others) | Or only 2 plans at launch | Solo / Pro / Studio at launch; Studio Plus hidden until the owner plans it (2026-12-22) |
 | [ ] | 10 | Price of each plan (₹) | Discussed lower prices for Indian studios | |
 | [ ] | 11 | One-time or yearly, per plan | Idea so far: Solo one-time; Studio plans with a yearly renewal | |
 | [ ] | 12 | Prices include GST, or plus GST | Depends on item 4 | |
-| [ ] | 13 | Computers per plan | Drafted as 1 / 2 / 4 | |
-| [ ] | 14 | Phones per plan | Drafted as 0 / 5 / 15 | |
+| [x] | 13 | Computers per plan | Drafted as 1 / 2 / 4 | Solo 1 · Pro 1 · Studio 2 (Main + Companion) · Studio Plus 5 (1 Main + 4 Companions, later) |
+| [x] | 14 | Phones per plan | Drafted as 0 / 5 / 15 | Solo 0 · Pro 3 (view only: drives, library, client details) · Studio 10 (full team access) · Studio Plus 20 (later) |
 | [ ] | 15 | What happens if a yearly plan isn't renewed | Suggested: the app keeps working; cloud backup and phone access away from the studio stop | |
+
+### Plan details decided 2026-12-22 (owner)
+
+| | Solo | Pro | Studio | Studio Plus (hidden, later) |
+|---|---|---|---|---|
+| Computers | 1 Main | 1 Main | 2 (Main + Companion) | 5 (Main + 4 Companions) |
+| Phones (AMC) | 0 | 3, view only | 10, full | 20 |
+| Team access | no | no | full | full |
+| Cloud backup | no (local backups only) | yes | yes | yes |
+| Client workflow | no | no | yes | yes |
+
+**App work needed before launch (Windows AND Mac, plus the phone app):** today every paid licence unlocks everything. Must add per-plan gating for client workflow, cloud backup, team access, Companion, phone count limit (3/10/20) and Pro's view-only phones; licence server plans.js needs the plan ids, maxDevices and prices; Studio Plus needs a real test of 1 Main + 4 Companions.
 
 ## C. Waiting on something (not on information)
 

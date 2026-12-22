@@ -141,7 +141,7 @@ const FEATURES = [
   ['flow', 'Track every client', 'Selection link, HDD copy, edits, videos, album and delivery. See where each project stands at a glance.'],
   ['phone', 'Your team, on their phones', 'Assistants and editors update a project’s progress from the Ateron Client phone app, in the studio or on location.'],
   ['log', 'Know who changed what', 'The Team Log records every change your team makes: who, what, which client and when.'],
-  ['pair', 'A second studio computer', 'Studio plans add a Companion computer that shows the same clients and drives as your main one.'],
+  ['pair', 'A second studio computer', 'The Studio plan adds a Companion computer that shows the same clients and drives as your main one.'],
   ['cloud', 'Encrypted cloud backup', 'Ateron’s records are backed up online, locked with your studio’s own recovery code. Nobody else can read them, including us.'],
   ['lock', 'Private by design', 'An app passcode keeps staff out of settings, and everything shared between your devices is encrypted.'],
 ];
@@ -160,7 +160,7 @@ const FAQS = [
   [`What happens after the ${TRIAL_DAYS}-day trial?`, `<p>If you don’t buy, Ateron switches to read-only: you can still look up every drive and client, but not change anything. Nothing is deleted. Buy any time to unlock it again.</p>`],
   ['Which computers does it run on?', `<p>Windows 10 or 11 (64-bit), and Macs with macOS 14 Sonoma or later. The <a href="/phone-app/">Ateron Client</a> phone app is for iPhone (iOS 15 or later) and Android (7.0 or later).</p>`],
   ['Windows shows “Windows protected your PC”. Is it safe?', `<p>Yes. Windows shows this for new apps it hasn’t seen many times yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The <a href="/download/#windows-help">download page</a> shows exactly what to click.</p>`],
-  ['Can my staff use it?', `<p>Yes. On Studio plans your team installs the <a href="/phone-app/">Ateron Client</a> phone app and pairs it with your main computer using a one-time code you show them. You can remove a phone at any time.</p>`],
+  ['Can my staff use it?', `<p>Yes. On the Studio plan your team (up to 10 people) installs the <a href="/phone-app/">Ateron Client</a> phone app and pairs it with your main computer using a one-time code you show them. You can remove a phone at any time.</p>`],
   ['I’m getting a new computer. What do I do?', `<p>Install Ateron on the new computer and log in with the email you bought it with. If you use cloud backup, Ateron offers to bring all your data back — you’ll need your recovery code, or confirm by email if email recovery is on.</p>`],
   ['Can I get a refund?', `<p>Yes — a full refund within ${REFUND_DAYS} days of buying, no questions asked. See our <a href="/refund/">Refund Policy</a>.</p>`],
   ['How do I pay?', `<p>Securely through Razorpay with UPI, cards, net banking or wallets. Your licence arrives by email within minutes.</p>`],
@@ -403,7 +403,7 @@ const storeButtons = () => `<div class="store">
 write('/phone-app/', shell({
   route: '/phone-app/',
   title: 'Ateron Client — the phone app for your studio team',
-  description: 'Ateron Client lets everyone in your studio check drives, find shoots and update client work from their phone. iPhone and Android; comes with Studio plans.',
+  description: 'Ateron Client lets everyone in your studio check drives, find shoots and update client work from their phone. iPhone and Android; comes with the Pro and Studio plans.',
   extraHead: phoneStyle,
   body: `
   <header class="page-head wrap"><span class="eyebrow">Phone app</span><h1>Ateron Client. Your studio, in everyone’s pocket.</h1><p>For everyone in the studio: the owner, assistants and editors. Check drives, find a shoot and update a client’s progress from your phone, in the studio or on location.</p>${storeButtons()}</header>
@@ -416,7 +416,7 @@ write('/phone-app/', shell({
   </div></section>
   <section class="section"><div class="wrap-wide">
     <div class="facts">
-      <div class="card"><h3>Comes with Studio plans</h3><p>The app is free to download. It connects to your studio on the Studio and Studio Plus plans, and during the free ${TRIAL_DAYS}-day trial. See <a href="/pricing/">Pricing</a> for how many phones each plan includes.</p></div>
+      <div class="card"><h3>Comes with Pro and Studio</h3><p>The app is free to download. It connects to your studio on the Studio plan (up to 10 phones, full team access) and the Pro plan (up to 3 phones, view only), and during the free ${TRIAL_DAYS}-day trial. See <a href="/pricing/">Pricing</a> for how many phones each plan includes.</p></div>
       <div class="card"><h3>Pair in a minute</h3><p>Install the app, then enter the one-time code your main computer shows. You can remove a phone at any time.</p></div>
       <div class="card"><h3>Phones it runs on</h3><p>iPhone and iPad with iOS 15 or later. Android phones with Android 7.0 or later.</p></div>
     </div>
@@ -471,7 +471,7 @@ write('/download/', shell({
   </section>
   <section class="section alt">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">For your team</span><h2>Ateron Client, the phone app.</h2><p>Free to download. It connects to your studio on Studio and Studio Plus plans: your team installs it and pairs it with your computer using a code you show them. <a href="/phone-app/">See what it does</a>.</p></div>
+      <div class="section-head"><span class="eyebrow">For your team</span><h2>Ateron Client, the phone app.</h2><p>Free to download. It connects to your studio on the Pro and Studio plans: your team installs it and pairs it with your computer using a code you show them. <a href="/phone-app/">See what it does</a>.</p></div>
       <div class="store">
         <a class="btn btn-primary" href="${IOS_URL}" target="_blank" rel="noopener">Download on the App Store</a>
         ${ANDROID_URL ? `<a class="btn btn-primary" href="${ANDROID_URL}" target="_blank" rel="noopener">Get it on Google Play</a>` : '<a class="btn btn-primary" href="#" aria-disabled="true">Google Play — coming soon</a>'}
@@ -535,10 +535,10 @@ write('/pricing/', shell({
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
       <div class="plans">
-        ${plan({ name: 'Free trial', price: '₹0', per: `${TRIAL_DAYS} days, every feature`, items: ['Everything in Studio Plus', 'No card needed', 'Read-only after the trial — nothing is deleted'], href: '/download/', cta: 'Download free' })}
-        ${plan({ name: fill('Solo'), price: fill('₹ —'), per: fill('[one-time]'), items: ['1 computer', 'Drive catalogue and search', 'Client workflow tracking', 'Local backups', '-Phone app for your team', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
-        ${plan({ best: true, name: fill('Studio'), price: fill('₹ —'), per: fill('[first year, then ₹ —/year]'), items: ['2 computers (Main + Companion)', 'Everything in Solo', 'Phone app for ' + fill('[5]') + ' team members', 'Team Log', 'Encrypted cloud backup', 'Email and WhatsApp support'], href: '#', cta: 'Buy Studio' })}
-        ${plan({ name: fill('Studio Plus'), price: fill('₹ —'), per: fill('[first year, then ₹ —/year]'), items: [fill('[4]') + ' computers', 'Everything in Studio', 'Phone app for ' + fill('[15]') + ' team members', 'Priority support and setup help'], href: '#', cta: 'Buy Studio Plus' })}
+        ${plan({ name: 'Free trial', price: '₹0', per: `${TRIAL_DAYS} days, every feature`, items: ['Everything in Studio', 'No card needed', 'Read-only after the trial — nothing is deleted'], href: '/download/', cta: 'Download free' })}
+        ${plan({ name: 'Solo', price: fill('₹ —'), per: fill('[one-time / yearly]'), items: ['1 computer', 'Drive catalogue and search', 'Your clients and their details', 'Local backups on your computer', '-Client workflow tracking', '-Phone app', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
+        ${plan({ name: 'Pro', price: fill('₹ —'), per: fill('[one-time / yearly]'), items: ['1 computer', 'Everything in Solo', 'Encrypted cloud backup', 'Phone app on up to 3 phones — drives, library and client details, view only', '-Client workflow tracking', '-Team access'], href: '#', cta: 'Buy Pro' })}
+        ${plan({ best: true, name: 'Studio', price: fill('₹ —'), per: fill('[one-time / yearly]'), items: ['2 computers (Main + Companion)', 'Everything in Pro', 'Client workflow tracking', 'Phone app for up to 10 team members', 'Full team access: your team updates work from their phones', 'Team Log: who changed what, and when'], href: '#', cta: 'Buy Studio' })}
       </div>
       <p class="small" style="margin:28px 0 0; max-width:720px">Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay. Your licence arrives by email within minutes — see our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. ${fill('[Buy buttons link to Razorpay once the account is approved]')}</p>
     </div>
@@ -574,7 +574,7 @@ doc('/terms/', 'Terms', 'Terms of Sale and Use', 'The terms for buying and using
   `<p>Effective ${EFFECTIVE} · Applies to purchases on ateron.in and to Ateron for Windows, Ateron for Mac and the Ateron phone app.</p>`, `
     <section><p class="lead">These terms cover buying an Ateron licence. The apps also show their own terms of use when you first open them; how Ateron handles your data is explained in our <a href="/privacy/">Privacy Policy</a>.</p></section>
     <section><h2>1. Who sells Ateron</h2><p>Ateron is sold by ${LEGAL}, ${ADDRESS}, India ("we", "us"). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
-    <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows (see <a href="/pricing/">Pricing</a>). The Ateron Client phone app is free to download and connects to a computer on a Studio or Studio Plus plan. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
+    <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows (see <a href="/pricing/">Pricing</a>). The Ateron Client phone app is free to download and connects to a computer on a Pro or Studio plan. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
     <section><h2>3. Free trial</h2><p>You can try Ateron free for ${TRIAL_DAYS} days before buying. No payment details are needed for the trial.</p></section>
     <section><h2>4. Free licences</h2><p>Sometimes we give Ateron free for a limited time — for example a complimentary, beta tester or promotional licence. It works like a bought licence for your plan until its end date. The time starts the first time you use it, and Ateron reminds you before it ends. After the end date, Ateron stops allowing changes until you buy a licence — nothing you added is ever deleted, and you can still view all of it. A free licence can't be sold or passed on, and we may end it early if it is used against these terms.</p></section>
     <section><h2>5. Prices and payment</h2><ul><li>Prices are shown in Indian rupees (₹) on the <a href="/pricing/">Pricing</a> page.</li><li>Payments are processed securely by Razorpay (UPI, cards, net banking and wallets). We never see or store your card or bank details.</li><li>${fill('[One-time plans: you pay once. Yearly plans: renew each year unless you cancel; if you don’t renew, the desktop app keeps working but cloud backup and the phone app away from the studio stop until you renew.]')}</li></ul></section>
