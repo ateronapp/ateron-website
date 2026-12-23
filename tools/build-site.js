@@ -41,7 +41,7 @@ const PRICING_LINK = (text) => SHOW_PRICING ? `<a href="/pricing/">${text}</a>` 
 
 const fill = (t) => `<mark class="fill">${t}</mark>`;
 const LEGAL = 'Ateron';
-const ADDRESS = fill('[Business address, city, state, PIN]');
+const ADDRESS = 'Hyderabad, Telangana'; // owner chose city only (2026-12-23); add full address if Razorpay asks
 const HOURS = 'Monday to Friday, 10 am – 6 pm IST';
 const REPLY = '2 working days';
 const EFFECTIVE = fill('[launch day — filled in when the site goes live]');

@@ -9,7 +9,7 @@ once it's decided. Started 2026-12-10.
 | Done | # | What is needed | Appears on | Suggestion / note | Answer |
 |---|---|---|---|---|---|
 | [x] | 1 | Legal name of the seller | Terms, Contact, Privacy | Until a company is registered: "Srikanth Jasti, trading as Ateron" | Ateron (owner’s choice 2026-12-20) |
-| [ ] | 2 | Business address (street, city, state, PIN) | Terms, Contact, Privacy | Must match the Razorpay / PAN address | |
+| [x] | 2 | Business address (street, city, state, PIN) | Terms, Contact, Privacy | Must match the Razorpay / PAN address | City only: "Hyderabad, Telangana" — owner chose 2026-12-23; add the full address if Razorpay asks |
 | [x] | 3 | City for legal disputes | Terms | Usually your own city | Hyderabad, Telangana |
 | [x] | 4 | GST number, or "not registered" | Contact, Pricing, Terms | If not registered, remove the line and show prices without GST | Not mentioned for now — GST line removed |
 | [x] | 5 | Phone / WhatsApp number | Contact | Or "email only" | Email only — no phone on the site |
