@@ -26,16 +26,17 @@ const REFUND_DAYS = 7;
 // Owner 2026-12-23: Ateron is free for 90 days at launch; the pricing page and
 // every link to it stay hidden until about the end of January. Set true to show.
 const SHOW_PRICING = false;
-// Launch offer (owner 2026-12-23): first 100 studios get Solo ₹1,999 / Pro ₹2,999 /
-// Studio ₹4,999 one-time (below the 50% intro price); the yearly service price is the same for everyone. Set false to end it.
-const LAUNCH_OFFER = true;
-// Introductory 50% off (owner 2026-12-23) for about 3 months after pricing goes
-// live; the regular prices below are the REAL prices charged afterwards (apart
-// from festival offers) — keep it that way, a fake 'was' price is illegal in India.
-const INTRO_OFFER = true;
+// Prices and offers (owner 2026-12-22/23). Only ONE offer shows at a time, in
+// this order: 'launch' (first 100 studios) → 'intro' (50% off for ~3 months) →
+// 'regular' (festival offers later). The regular price must really be charged
+// after the offers end — a never-charged "was" price is illegal in India.
+const OFFER_STAGE = 'launch';
 const INTRO_ENDS = () => fill('[end date, about 3 months after pricing goes live]');
-const REGULAR = { solo: '₹5,999', pro: '₹7,999', studio: '₹13,999' };
-const wasPrice = (now, key) => INTRO_OFFER ? `<s style="font-size:0.55em; color:var(--ink-3); font-weight:500; margin-right:8px">${REGULAR[key]}</s>${now}` : REGULAR[key];
+const PRICES = {
+  solo:   { regular: '₹5,999',  intro: '₹2,999', launch: '₹1,999', yearly: '' },
+  pro:    { regular: '₹7,999',  intro: '₹3,999', launch: '₹2,999', yearly: '₹1,499' },
+  studio: { regular: '₹13,999', intro: '₹6,999', launch: '₹4,999', yearly: '₹2,999' },
+};
 const PRICING_LINK = (text) => SHOW_PRICING ? `<a href="/pricing/">${text}</a>` : '';
 
 const fill = (t) => `<mark class="fill">${t}</mark>`;
@@ -522,42 +523,83 @@ ${ctaBand('Questions before you install?', 'Read the <a href="/faq/">FAQ</a> or 
 }));
 
 // ─── Pricing ───────────────────────────────────────────────────────────────
+// Kept simple on purpose (owner found the first version confusing): one offer
+// line, three plans with one price each, then a plain comparison table.
 const priceStyle = `<style>
-  .plans{ display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; align-items:stretch; }
-  .plan{ border-radius:var(--radius); padding:32px 26px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
-  .plan.best{ background:var(--card); box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(10,100,246,0.40); }
-  .plan h3{ font-size:20px; }
-  .plan .price{ font-family:var(--serif); font-size:44px; font-weight:500; letter-spacing:-0.02em; color:var(--ink); line-height:1.1; margin-top:6px; }
-  .plan .per{ font-size:14px; color:var(--ink-3); }
-  .plan ul{ list-style:none; padding:0; margin:18px 0 22px; display:grid; gap:10px; font-size:15px; color:var(--ink-2); }
+  .offer{ background:var(--accent); color:#fff; border-radius:var(--radius); padding:14px 20px; margin:0 0 24px; font-weight:600; }
+  .plans{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; align-items:stretch; }
+  .plan{ border-radius:var(--radius); padding:30px 26px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:6px; }
+  .plan.best{ box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(10,100,246,0.40); }
+  .plan h3{ font-size:22px; margin:0; }
+  .plan .for{ font-size:15px; color:var(--ink-3); margin:0 0 10px; }
+  .plan .was{ font-size:16px; color:var(--ink-3); text-decoration:line-through; }
+  .plan .price{ font-size:44px; font-weight:600; letter-spacing:-0.02em; color:var(--ink); line-height:1.05; }
+  .plan .per{ font-size:15px; color:var(--ink-2); }
+  .plan .yearly{ font-size:14px; color:var(--ink-3); margin-bottom:12px; }
+  .plan ul{ list-style:none; padding:0; margin:6px 0 22px; display:grid; gap:9px; font-size:15px; color:var(--ink-2); }
   .plan li{ padding-left:24px; position:relative; }
   .plan li::before{ content:''; position:absolute; left:2px; top:6px; width:9px; height:5px; border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg); }
-  .plan li.no{ color:var(--ink-4); }
-  .plan li.no::before{ border:none; width:10px; height:2px; background:var(--ink-4); transform:none; top:10px; }
   .plan .btn{ margin-top:auto; }
-  .ribbon{ align-self:flex-start; font-size:11.5px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#fff; background:var(--accent); padding:4px 9px; border-radius:6px; }
-  @media (max-width: 1000px){ .plans{ grid-template-columns:1fr 1fr; } }
-  @media (max-width: 600px){ .plans{ grid-template-columns:1fr; } }
+  .ribbon{ align-self:flex-start; font-size:12px; font-weight:700; color:#fff; background:var(--accent); padding:4px 10px; border-radius:6px; margin-bottom:4px; }
+  .compare{ width:100%; border-collapse:collapse; font-size:15px; background:var(--card); border-radius:var(--radius); overflow:hidden; }
+  .compare th, .compare td{ padding:13px 16px; border-bottom:1px solid var(--line); text-align:center; }
+  .compare th:first-child, .compare td:first-child{ text-align:left; color:var(--ink-2); }
+  .compare thead th{ font-weight:700; }
+  .compare .yes{ color:var(--accent); font-weight:700; }
+  .compare .no{ color:var(--ink-4); }
+  .steps{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }
+  .steps h3{ margin:0 0 6px; font-size:18px; }
+  .steps p{ margin:0; color:var(--ink-2); }
+  @media (max-width: 900px){ .plans, .steps{ grid-template-columns:1fr; } }
+  @media (max-width: 600px){ .compare{ font-size:13px; } .compare th, .compare td{ padding:10px 8px; } }
 </style>`;
-const plan = (o) => `<div class="plan${o.best ? ' best' : ''}">${o.best ? '<span class="ribbon">Most popular</span>' : ''}<h3>${o.name}</h3><div class="price">${o.price}</div><div class="per">${o.per}</div><ul>${o.items.map((i) => i.startsWith('-') ? `<li class="no">${i.slice(1)}</li>` : `<li>${i}</li>`).join('')}</ul><a class="btn ${o.best ? 'btn-primary' : 'btn-ghost'}" href="${o.href}">${o.cta}</a></div>`;
+const offerLine = () => OFFER_STAGE === 'launch' ? `Launch offer for the first 100 studios — the lowest price Ateron will ever have. ${fill('[counter "37 of 100 taken" once Razorpay is live]')}`
+  : OFFER_STAGE === 'intro' ? `Introductory offer: 50% off every plan until ${INTRO_ENDS()}.` : '';
+const priceNow = (k) => PRICES[k][OFFER_STAGE] || PRICES[k].regular;
+const planCard = (k, o) => `<div class="plan${o.best ? ' best' : ''}">${o.best ? '<span class="ribbon">Most popular</span>' : ''}<h3>${o.name}</h3><p class="for">${o.for}</p>${OFFER_STAGE !== 'regular' ? `<div class="was">${PRICES[k].regular}</div>` : ''}<div class="price">${priceNow(k)}</div><div class="per">one-time · yours to keep</div><div class="yearly">${PRICES[k].yearly ? `+ ${PRICES[k].yearly}/year ${fill('from year 2')}, for cloud backup and phones away from the studio` : 'No yearly fee'}</div><ul>${o.items.map((i) => `<li>${i}</li>`).join('')}</ul><a class="btn ${o.best ? 'btn-primary' : 'btn-ghost'}" href="#">Buy ${o.name}</a></div>`;
+const Y = '<span class="yes">✓</span>', N = '<span class="no">—</span>';
+const COMPARE = [
+  ['Computers', '1', '1', '2 (Main + Companion)'],
+  ['Phone app (Ateron Client)', N, '3 phones, view only', '10 phones'],
+  ['Drive catalogue and search', Y, Y, Y],
+  ['Clients and their details', Y, Y, Y],
+  ['Client workflow tracking', N, N, Y],
+  ['Team access and Team Log', N, N, Y],
+  ['Local backups', Y, Y, Y],
+  ['Encrypted cloud backup', N, Y, Y],
+];
 if (SHOW_PRICING) write('/pricing/', shell({
   route: '/pricing/',
   title: 'Pricing — Ateron',
-  description: `Ateron plans for single photographers and studios. Try every feature free for ${TRIAL_DAYS} days; full refund within ${REFUND_DAYS} days.`,
+  description: `Ateron plans for photographers and studios: free for ${TRIAL_DAYS} days, then pay once. Solo, Pro and Studio.`,
   extraHead: priceStyle,
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing for Indian studios.</h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Free for ${TRIAL_DAYS} days. Then pay once.</h1><p>Every feature free for ${TRIAL_DAYS} days, no card needed. When you buy, you pay once and the app is yours to keep. Full refund within ${REFUND_DAYS} days if it isn’t right for you.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
-      ${INTRO_OFFER ? `<p style="margin:0 0 16px"><strong>Introductory offer: 50% off every plan until ${INTRO_ENDS()}.</strong> After that, the regular prices apply.</p>` : ''}
-      ${LAUNCH_OFFER ? `<div class="card" style="margin:0 0 24px; padding:22px 26px"><h3 style="margin:0 0 6px">Launch offer: the first 100 studios pay even less.</h3><p style="margin:0">Solo <strong>₹1,999</strong> · Pro <strong>₹2,999</strong> · Studio <strong>₹4,999</strong>, one-time. The yearly service price stays the same. ${fill('[counter "37 of 100 taken" once Razorpay is live]')}</p></div>` : ''}
+      ${offerLine() ? `<div class="offer">${offerLine()}</div>` : ''}
       <div class="plans">
-        ${plan({ name: 'Free trial', price: '₹0', per: `${TRIAL_DAYS} days, every feature`, items: ['Everything in Studio', 'No card needed', 'Read-only after the trial — nothing is deleted'], href: '/download/', cta: 'Download free' })}
-        ${plan({ name: 'Solo', price: wasPrice('₹2,999', 'solo'), per: (INTRO_OFFER ? '<strong>50% off</strong> · ' : '') + 'one-time · yours to keep', items: ['1 computer', 'Drive catalogue and search', 'Your clients and their details', 'Local backups on your computer', '-Client workflow tracking', '-Phone app', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
-        ${plan({ name: 'Pro', price: wasPrice('₹3,999', 'pro'), per: (INTRO_OFFER ? '<strong>50% off</strong> · ' : '') + 'one-time · ' + fill('first year of service included') + ', then ₹1,499/year', items: ['1 computer', 'Everything in Solo', 'Encrypted cloud backup', 'Phone app on up to 3 phones — drives, library and client details, view only', '-Client workflow tracking', '-Team access'], href: '#', cta: 'Buy Pro' })}
-        ${plan({ best: true, name: 'Studio', price: wasPrice('₹6,999', 'studio'), per: (INTRO_OFFER ? '<strong>50% off</strong> · ' : '') + 'one-time · ' + fill('first year of service included') + ', then ₹2,999/year', items: ['2 computers (Main + Companion)', 'Everything in Pro', 'Client workflow tracking', 'Phone app for up to 10 team members', 'Full team access: your team updates work from their phones', 'Team Log: who changed what, and when'], href: '#', cta: 'Buy Studio' })}
+        ${planCard('solo', { name: 'Solo', for: 'One photographer, one computer.', items: ['Drive catalogue and search', 'Your clients and their details', 'Local backups'] })}
+        ${planCard('pro', { name: 'Pro', for: 'Working alone, with cloud safety.', items: ['Everything in Solo', 'Encrypted cloud backup', 'Phone app on 3 phones (view only)'] })}
+        ${planCard('studio', { best: true, name: 'Studio', for: 'A studio with a team.', items: ['Everything in Pro', '2 computers (Main + Companion)', 'Client workflow tracking', 'Phone app for 10 team members', 'Team access and Team Log'] })}
       </div>
-      <p class="small" style="margin:28px 0 0; max-width:720px">Pay once for the app; it keeps working in your studio for as long as you use it. The yearly service covers cloud backup and phones away from the studio. If you don’t renew it, everything in the studio keeps working (local backups, workflow, phones and the Companion on the studio Wi-Fi) and nothing is deleted. Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay. Your licence arrives by email within minutes — see our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. ${fill('[Buy buttons link to Razorpay once the account is approved]')}</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>Compare plans.</h2></div>
+      <table class="compare"><thead><tr><th></th><th>Solo</th><th>Pro</th><th>Studio</th></tr></thead><tbody>${COMPARE.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row" style="font-weight:500">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>How paying works.</h2></div>
+      <div class="steps">
+        <div class="card"><h3>1. Try it free</h3><p>${TRIAL_DAYS} days, every feature, no card.</p></div>
+        <div class="card"><h3>2. Pay once</h3><p>The app is yours. It keeps working in your studio for as long as you use it.</p></div>
+        <div class="card"><h3>3. Yearly service (Pro, Studio)</h3><p>Covers cloud backup and phones away from the studio. If you don’t renew, everything in the studio keeps working and nothing is deleted.</p></div>
+      </div>
+      <p class="small" style="margin:24px 0 0; max-width:720px">Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay; your licence arrives by email within minutes. See our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. ${fill('[Buy buttons link to Razorpay once the account is approved]')}</p>
     </div>
   </section>
   <section class="section alt">
