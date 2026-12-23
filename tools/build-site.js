@@ -553,7 +553,7 @@ const priceStyle = `<style>
   @media (max-width: 900px){ .plans, .steps{ grid-template-columns:1fr; } }
   @media (max-width: 600px){ .compare{ font-size:13px; } .compare th, .compare td{ padding:10px 8px; } }
 </style>`;
-const offerLine = () => OFFER_STAGE === 'launch' ? `Launch offer for the first 100 studios — the lowest price Ateron will ever have. ${fill('[counter "37 of 100 taken" once Razorpay is live]')}`
+const offerLine = () => OFFER_STAGE === 'launch' ? 'Launch offer'
   : OFFER_STAGE === 'intro' ? `Introductory offer: 50% off every plan until ${INTRO_ENDS()}.` : '';
 const priceNow = (k) => PRICES[k][OFFER_STAGE] || PRICES[k].regular;
 const planCard = (k, o) => `<div class="plan${o.best ? ' best' : ''}">${o.best ? '<span class="ribbon">Most popular</span>' : ''}<h3>${o.name}</h3><p class="for">${o.for}</p>${OFFER_STAGE !== 'regular' ? `<div class="was">${PRICES[k].regular}</div>` : ''}<div class="price">${priceNow(k)}</div><div class="per">one-time · yours to keep</div><div class="yearly">${PRICES[k].yearly ? `+ ${PRICES[k].yearly}/year ${fill('from year 2')}, for cloud backup and phones away from the studio` : 'No yearly fee'}</div><ul>${o.items.map((i) => `<li>${i}</li>`).join('')}</ul><a class="btn ${o.best ? 'btn-primary' : 'btn-ghost'}" href="#">Buy ${o.name}</a></div>`;
