@@ -23,6 +23,11 @@ const MAC_READY = false; // set true once the signed DMG is uploaded to Hosting
 const TRIAL_DAYS = 90;
 const REFUND_DAYS = 7;
 
+// Owner 2026-12-23: Ateron is free for 90 days at launch; the pricing page and
+// every link to it stay hidden until about the end of January. Set true to show.
+const SHOW_PRICING = false;
+const PRICING_LINK = (text) => SHOW_PRICING ? `<a href="/pricing/">${text}</a>` : '';
+
 const fill = (t) => `<mark class="fill">${t}</mark>`;
 const LEGAL = 'Ateron';
 const ADDRESS = fill('[Business address, city, state, PIN]');
@@ -51,7 +56,7 @@ const icon = (k) => `<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 
 
 // ─── Shell: head, top bar, footer ──────────────────────────────────────────
 const NAV = [
-  ['/features/', 'Features'], ['/phone-app/', 'Phone app'], ['/pricing/', 'Pricing'], ['/download/', 'Download'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'],
+  ['/features/', 'Features'], ['/phone-app/', 'Phone app'], ...(SHOW_PRICING ? [['/pricing/', 'Pricing']] : []), ['/download/', 'Download'], ['/faq/', 'FAQ'], ['/contact/', 'Contact'],
 ];
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237B6CF0'/%3E%3Cstop offset='1' stop-color='%234A3BC4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E";
 
@@ -115,7 +120,7 @@ ${body.replace(/<span class="eyebrow"[^>]*>[\s\S]*?<\/span>/g, '')}
         <p style="margin:12px 0 0; max-width:34ch">The drive catalogue and client tracker for photographers and videographers.</p>
         <p class="tagline">Apex. Index. Access.</p>
       </div>
-      <div><h4>Product</h4><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/download/">Download</a><a href="/faq/">FAQ</a></div>
+      <div><h4>Product</h4><a href="/features/">Features</a>${PRICING_LINK('Pricing')}<a href="/download/">Download</a><a href="/faq/">FAQ</a></div>
       <div><h4>Company</h4><a href="/contact/">Contact</a><a href="mailto:${EMAIL}">${EMAIL}</a></div>
       <div><h4>Legal</h4><a href="/terms/">Terms of Sale</a><a href="/refund/">Refunds</a><a href="/privacy/">Privacy Policy</a></div>
     </div>
@@ -150,7 +155,7 @@ const STAGES = ['Selection Link', 'HDD Copy', 'Edited Photos', 'Cinematic Video'
 const ctaBand = (h = 'Try Ateron free for ' + TRIAL_DAYS + ' days.', p = 'Every feature, no card needed. If you buy and change your mind, you get a full refund within ' + REFUND_DAYS + ' days.') => `
   <section class="cta"><div class="wrap-wide">
     <div><h2>${h}</h2><p>${p}</p></div>
-    <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
+    <div class="row"><a class="btn btn-primary" href="/download/">Download free</a>${SHOW_PRICING ? '<a class="btn btn-ghost" href="/pricing/">See pricing</a>' : '<a class="btn btn-ghost" href="/features/">See features</a>'}</div>
   </div></section>`;
 
 const FAQS = [
@@ -245,7 +250,7 @@ write('/', shell({
         <h1>Every drive.<br>Every client.</h1>
         <div>
           <p class="sub">Ateron keeps a catalogue of every hard drive you own and tracks every client’s project. You always know which drive a shoot is on and what’s left to deliver.</p>
-          <div class="row"><a class="btn btn-primary" href="/download/">Download free</a><a class="btn btn-ghost" href="/pricing/">See pricing</a></div>
+          <div class="row"><a class="btn btn-primary" href="/download/">Download free</a>${SHOW_PRICING ? '<a class="btn btn-ghost" href="/pricing/">See pricing</a>' : '<a class="btn btn-ghost" href="/features/">See features</a>'}</div>
           <div class="note">${TRIAL_DAYS}-day free trial · Windows and Mac · no card needed</div>
         </div>
       </div>
@@ -416,7 +421,7 @@ write('/phone-app/', shell({
   </div></section>
   <section class="section"><div class="wrap-wide">
     <div class="facts">
-      <div class="card"><h3>Comes with Pro and Studio</h3><p>The app is free to download. It connects to your studio on the Studio plan (up to 10 phones, full team access) and the Pro plan (up to 3 phones, view only), and during the free ${TRIAL_DAYS}-day trial. See <a href="/pricing/">Pricing</a> for how many phones each plan includes.</p></div>
+      <div class="card"><h3>Comes with Pro and Studio</h3><p>The app is free to download. It connects to your studio on the Studio plan (up to 10 phones, full team access) and the Pro plan (up to 3 phones, view only), and during the free ${TRIAL_DAYS}-day trial.${SHOW_PRICING ? ' See <a href="/pricing/">Pricing</a> for how many phones each plan includes.' : ''}</p></div>
       <div class="card"><h3>Pair in a minute</h3><p>Install the app, then enter the one-time code your main computer shows. You can remove a phone at any time.</p></div>
       <div class="card"><h3>Phones it runs on</h3><p>iPhone and iPad with iOS 15 or later. Android phones with Android 7.0 or later.</p></div>
     </div>
@@ -450,7 +455,7 @@ write('/download/', shell({
   description: `Download Ateron for Windows or Mac. Every feature free for ${TRIAL_DAYS} days, no card needed.`,
   extraHead: dlStyle,
   body: `
-  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature free for ${TRIAL_DAYS} days.</h1><p>No card needed. Install, fill in a short form, and you’re in. Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.</p></header>
+  <header class="page-head wrap"><span class="eyebrow">Download</span><h1>Try every feature free for ${TRIAL_DAYS} days.</h1><p>No card needed. Install, fill in a short form, and you’re in.${SHOW_PRICING ? ' Buy any time from inside the app or on our <a href="/pricing/">pricing page</a>.' : ''}</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap dl">
       <div class="card" id="windows">
@@ -525,7 +530,7 @@ const priceStyle = `<style>
   @media (max-width: 600px){ .plans{ grid-template-columns:1fr; } }
 </style>`;
 const plan = (o) => `<div class="plan${o.best ? ' best' : ''}">${o.best ? '<span class="ribbon">Most popular</span>' : ''}<h3>${o.name}</h3><div class="price">${o.price}</div><div class="per">${o.per}</div><ul>${o.items.map((i) => i.startsWith('-') ? `<li class="no">${i.slice(1)}</li>` : `<li>${i}</li>`).join('')}</ul><a class="btn ${o.best ? 'btn-primary' : 'btn-ghost'}" href="${o.href}">${o.cta}</a></div>`;
-write('/pricing/', shell({
+if (SHOW_PRICING) write('/pricing/', shell({
   route: '/pricing/',
   title: 'Pricing — Ateron',
   description: `Ateron plans for single photographers and studios. Try every feature free for ${TRIAL_DAYS} days; full refund within ${REFUND_DAYS} days.`,
@@ -574,10 +579,10 @@ doc('/terms/', 'Terms', 'Terms of Sale and Use', 'The terms for buying and using
   `<p>Effective ${EFFECTIVE} · Applies to purchases on ateron.in and to Ateron for Windows, Ateron for Mac and the Ateron phone app.</p>`, `
     <section><p class="lead">These terms cover buying an Ateron licence. The apps also show their own terms of use when you first open them; how Ateron handles your data is explained in our <a href="/privacy/">Privacy Policy</a>.</p></section>
     <section><h2>1. Who sells Ateron</h2><p>Ateron is sold by ${LEGAL}, ${ADDRESS}, India ("we", "us"). Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
-    <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows (see <a href="/pricing/">Pricing</a>). The Ateron Client phone app is free to download and connects to a computer on a Pro or Studio plan. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
+    <section><h2>2. What you buy</h2><p>You buy a licence to use the Ateron software for your studio, on the number of computers your plan allows${SHOW_PRICING ? ' (see <a href="/pricing/">Pricing</a>)' : ''}. The Ateron Client phone app is free to download and connects to a computer on a Pro or Studio plan. You get a licence to use the software — not ownership of it. You may not copy, resell, share, reverse-engineer or remove the licence checks from the software.</p></section>
     <section><h2>3. Free trial</h2><p>You can try Ateron free for ${TRIAL_DAYS} days before buying. No payment details are needed for the trial.</p></section>
     <section><h2>4. Free licences</h2><p>Sometimes we give Ateron free for a limited time — for example a complimentary, beta tester or promotional licence. It works like a bought licence for your plan until its end date. The time starts the first time you use it, and Ateron reminds you before it ends. After the end date, Ateron stops allowing changes until you buy a licence — nothing you added is ever deleted, and you can still view all of it. A free licence can't be sold or passed on, and we may end it early if it is used against these terms.</p></section>
-    <section><h2>5. Prices and payment</h2><ul><li>Prices are shown in Indian rupees (₹) on the <a href="/pricing/">Pricing</a> page.</li><li>Payments are processed securely by Razorpay (UPI, cards, net banking and wallets). We never see or store your card or bank details.</li><li>You pay once for the app, and it keeps working for as long as you use it. Pro and Studio also include a yearly service — cloud backup and the phone app away from the studio. The first year is included in the price; after that the service continues for each year you renew it ${fill('[we never charge you automatically — you choose to renew]')}. If you don’t renew, the app keeps working in your studio (local backups, workflow, and phones and the Companion computer on the studio Wi-Fi), nothing is deleted, and the service starts again when you renew.</li></ul></section>
+    <section><h2>5. Prices and payment</h2><ul><li>Prices are shown in Indian rupees (₹)${SHOW_PRICING ? ' on the <a href="/pricing/">Pricing</a> page' : ' before you pay'}.</li><li>Payments are processed securely by Razorpay (UPI, cards, net banking and wallets). We never see or store your card or bank details.</li><li>You pay once for the app, and it keeps working for as long as you use it. Pro and Studio also include a yearly service — cloud backup and the phone app away from the studio. The first year is included in the price; after that the service continues for each year you renew it ${fill('[we never charge you automatically — you choose to renew]')}. If you don’t renew, the app keeps working in your studio (local backups, workflow, and phones and the Companion computer on the studio Wi-Fi), nothing is deleted, and the service starts again when you renew.</li></ul></section>
     <section><h2>6. Delivery</h2><p>Ateron is delivered digitally — nothing is shipped. Right after your payment succeeds, we email your licence to the address you paid with, usually within a few minutes. To activate, open Ateron and choose "Log In with Email" (or enter the licence key from the email). If the email hasn’t arrived within 24 hours, check your spam folder and then write to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></section>
     <section><h2>7. Refunds</h2><p>You can get a full refund within ${REFUND_DAYS} days of purchase — see our <a href="/refund/">Refund Policy</a>.</p></section>
     <section><h2>8. Your data</h2><p>Ateron catalogues your drives and tracks your client projects; it never uploads your photos or videos. What we collect, why and your rights are explained in our <a href="/privacy/">Privacy Policy</a>. You are responsible for the client information you enter and for keeping your own backups of your drives.</p></section>
@@ -612,7 +617,8 @@ write('/404.html', shell({
   body: `
   <header class="page-head wrap"><span class="eyebrow">404</span><h1>This page isn’t on any drive</h1><p style="margin:0 auto 28px">The link may be old or mistyped.</p><a class="btn btn-primary" href="/">Go to the home page</a></header>`,
 }));
-const routes = ['/', '/features/', '/phone-app/', '/pricing/', '/download/', '/faq/', '/contact/', '/terms/', '/refund/', '/privacy/'];
+if (!SHOW_PRICING) fs.rmSync(path.join(ROOT, 'pricing'), { recursive: true, force: true });
+const routes = ['/', '/features/', '/phone-app/', ...(SHOW_PRICING ? ['/pricing/'] : []), '/download/', '/faq/', '/contact/', '/terms/', '/refund/', '/privacy/'];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}

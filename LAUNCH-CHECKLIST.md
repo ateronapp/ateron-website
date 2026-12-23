@@ -19,6 +19,8 @@ once it's decided. Started 2026-12-10.
 
 ## B. Plans and prices
 
+**Decided 2026-12-23: the pricing page is HIDDEN at launch** (Ateron free for 90 days). Show it again around the end of January 2027: set `SHOW_PRICING = true` in tools/build-site.js and rebuild — the page, the menu item, the footer link and every "See pricing" link come back together. Still open then: first year of service included? manual vs automatic renewal? launch offer for the first 100 studios?
+
 | Done | # | What is needed | Note | Answer |
 |---|---|---|---|---|
 | [x] | 9 | Plan names (Solo / Studio / Studio Plus, or others) | Or only 2 plans at launch | Solo / Pro / Studio at launch; Studio Plus hidden until the owner plans it (2026-12-22) |
