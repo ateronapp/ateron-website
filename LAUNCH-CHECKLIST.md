@@ -41,6 +41,8 @@ once it's decided. Started 2026-12-10.
 
 **App work needed before launch (Windows AND Mac, plus the phone app):** today every paid licence unlocks everything. Must add per-plan gating for client workflow, cloud backup, team access, Companion, phone count limit (3/10/20) and Pro's view-only phones; licence server plans.js needs the plan ids, maxDevices and prices; Studio Plus needs a real test of 1 Main + 4 Companions.
 
+**Payment model decided 2026-12-23 (owner):** one-time payment for the app + yearly payment for the online service. Service = cloud backup and phones away from the studio. Without the service the app keeps working fully in the studio: local backups, workflow, phones on the studio Wi-Fi, and the **Companion syncing over the studio Wi-Fi** (owner decision; today the Companion syncs through the cloud, so this is new app work on Windows AND Mac).
+
 ## C. Waiting on something (not on information)
 
 | Done | # | Item | Waiting for |
