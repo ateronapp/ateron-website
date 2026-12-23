@@ -26,9 +26,16 @@ const REFUND_DAYS = 7;
 // Owner 2026-12-23: Ateron is free for 90 days at launch; the pricing page and
 // every link to it stay hidden until about the end of January. Set true to show.
 const SHOW_PRICING = false;
-// Launch offer (owner 2026-12-23): first 100 studios get ~30% off the ONE-TIME
-// price; the yearly service price is the same for everyone. Set false to end it.
+// Launch offer (owner 2026-12-23): first 100 studios get Solo ₹1,999 / Pro ₹2,999 /
+// Studio ₹4,999 one-time (below the 50% intro price); the yearly service price is the same for everyone. Set false to end it.
 const LAUNCH_OFFER = true;
+// Introductory 50% off (owner 2026-12-23) for about 3 months after pricing goes
+// live; the regular prices below are the REAL prices charged afterwards (apart
+// from festival offers) — keep it that way, a fake 'was' price is illegal in India.
+const INTRO_OFFER = true;
+const INTRO_ENDS = () => fill('[end date, about 3 months after pricing goes live]');
+const REGULAR = { solo: '₹5,999', pro: '₹7,999', studio: '₹13,999' };
+const wasPrice = (now, key) => INTRO_OFFER ? `<s style="font-size:0.55em; color:var(--ink-3); font-weight:500; margin-right:8px">${REGULAR[key]}</s>${now}` : REGULAR[key];
 const PRICING_LINK = (text) => SHOW_PRICING ? `<a href="/pricing/">${text}</a>` : '';
 
 const fill = (t) => `<mark class="fill">${t}</mark>`;
@@ -542,12 +549,13 @@ if (SHOW_PRICING) write('/pricing/', shell({
   <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing for Indian studios.</h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
-      ${LAUNCH_OFFER ? `<div class="card" style="margin:0 0 24px; padding:22px 26px"><h3 style="margin:0 0 6px">Launch offer: the first 100 studios.</h3><p style="margin:0">Solo <strong>₹1,999</strong> · Pro <strong>₹2,999</strong> · Studio <strong>₹4,999</strong>, one-time. The yearly service price stays the same. ${fill('[counter "37 of 100 taken" once Razorpay is live]')}</p></div>` : ''}
+      ${INTRO_OFFER ? `<p style="margin:0 0 16px"><strong>Introductory offer: 50% off every plan until ${INTRO_ENDS()}.</strong> After that, the regular prices apply.</p>` : ''}
+      ${LAUNCH_OFFER ? `<div class="card" style="margin:0 0 24px; padding:22px 26px"><h3 style="margin:0 0 6px">Launch offer: the first 100 studios pay even less.</h3><p style="margin:0">Solo <strong>₹1,999</strong> · Pro <strong>₹2,999</strong> · Studio <strong>₹4,999</strong>, one-time. The yearly service price stays the same. ${fill('[counter "37 of 100 taken" once Razorpay is live]')}</p></div>` : ''}
       <div class="plans">
         ${plan({ name: 'Free trial', price: '₹0', per: `${TRIAL_DAYS} days, every feature`, items: ['Everything in Studio', 'No card needed', 'Read-only after the trial — nothing is deleted'], href: '/download/', cta: 'Download free' })}
-        ${plan({ name: 'Solo', price: '₹2,999', per: 'one-time · yours to keep', items: ['1 computer', 'Drive catalogue and search', 'Your clients and their details', 'Local backups on your computer', '-Client workflow tracking', '-Phone app', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
-        ${plan({ name: 'Pro', price: '₹3,999', per: 'one-time · ' + fill('first year of service included') + ', then ₹1,499/year', items: ['1 computer', 'Everything in Solo', 'Encrypted cloud backup', 'Phone app on up to 3 phones — drives, library and client details, view only', '-Client workflow tracking', '-Team access'], href: '#', cta: 'Buy Pro' })}
-        ${plan({ best: true, name: 'Studio', price: '₹6,999', per: 'one-time · ' + fill('first year of service included') + ', then ₹2,999/year', items: ['2 computers (Main + Companion)', 'Everything in Pro', 'Client workflow tracking', 'Phone app for up to 10 team members', 'Full team access: your team updates work from their phones', 'Team Log: who changed what, and when'], href: '#', cta: 'Buy Studio' })}
+        ${plan({ name: 'Solo', price: wasPrice('₹2,999', 'solo'), per: (INTRO_OFFER ? '<strong>50% off</strong> · ' : '') + 'one-time · yours to keep', items: ['1 computer', 'Drive catalogue and search', 'Your clients and their details', 'Local backups on your computer', '-Client workflow tracking', '-Phone app', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
+        ${plan({ name: 'Pro', price: wasPrice('₹3,999', 'pro'), per: (INTRO_OFFER ? '<strong>50% off</strong> · ' : '') + 'one-time · ' + fill('first year of service included') + ', then ₹1,499/year', items: ['1 computer', 'Everything in Solo', 'Encrypted cloud backup', 'Phone app on up to 3 phones — drives, library and client details, view only', '-Client workflow tracking', '-Team access'], href: '#', cta: 'Buy Pro' })}
+        ${plan({ best: true, name: 'Studio', price: wasPrice('₹6,999', 'studio'), per: (INTRO_OFFER ? '<strong>50% off</strong> · ' : '') + 'one-time · ' + fill('first year of service included') + ', then ₹2,999/year', items: ['2 computers (Main + Companion)', 'Everything in Pro', 'Client workflow tracking', 'Phone app for up to 10 team members', 'Full team access: your team updates work from their phones', 'Team Log: who changed what, and when'], href: '#', cta: 'Buy Studio' })}
       </div>
       <p class="small" style="margin:28px 0 0; max-width:720px">Pay once for the app; it keeps working in your studio for as long as you use it. The yearly service covers cloud backup and phones away from the studio. If you don’t renew it, everything in the studio keeps working (local backups, workflow, phones and the Companion on the studio Wi-Fi) and nothing is deleted. Prices in Indian rupees. Pay by UPI, card, net banking or wallet through Razorpay. Your licence arrives by email within minutes — see our <a href="/terms/">Terms of Sale</a> and <a href="/refund/">Refund Policy</a>. ${fill('[Buy buttons link to Razorpay once the account is approved]')}</p>
     </div>
