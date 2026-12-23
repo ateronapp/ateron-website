@@ -19,7 +19,7 @@ once it's decided. Started 2026-12-10.
 
 ## B. Plans and prices
 
-**Decided 2026-12-23: the pricing page is HIDDEN at launch** (Ateron free for 90 days). Show it again around the end of January 2027: set `SHOW_PRICING = true` in tools/build-site.js and rebuild — the page, the menu item, the footer link and every "See pricing" link come back together. Still open then: first year of service included? manual vs automatic renewal? launch offer for the first 100 studios?
+**Decided 2026-12-23: the pricing page is HIDDEN at launch** (Ateron free for 90 days). Show it again around the end of January 2027: set `SHOW_PRICING = true` in tools/build-site.js and rebuild — the page, the menu item, the footer link and every "See pricing" link come back together. Still open then: first year of service included? manual vs automatic renewal? launch offer for the first 100 studios — YES (2026-12-23): Solo ₹1,999 · Pro ₹2,999 · Studio ₹4,999 one-time; yearly service unchanged; counter once Razorpay is live (`LAUNCH_OFFER` in build-site.js).
 
 | Done | # | What is needed | Note | Answer |
 |---|---|---|---|---|

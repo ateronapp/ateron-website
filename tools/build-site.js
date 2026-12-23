@@ -26,6 +26,9 @@ const REFUND_DAYS = 7;
 // Owner 2026-12-23: Ateron is free for 90 days at launch; the pricing page and
 // every link to it stay hidden until about the end of January. Set true to show.
 const SHOW_PRICING = false;
+// Launch offer (owner 2026-12-23): first 100 studios get ~30% off the ONE-TIME
+// price; the yearly service price is the same for everyone. Set false to end it.
+const LAUNCH_OFFER = true;
 const PRICING_LINK = (text) => SHOW_PRICING ? `<a href="/pricing/">${text}</a>` : '';
 
 const fill = (t) => `<mark class="fill">${t}</mark>`;
@@ -539,6 +542,7 @@ if (SHOW_PRICING) write('/pricing/', shell({
   <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Simple pricing for Indian studios.</h1><p>Try every feature free for ${TRIAL_DAYS} days. Buy when you’re ready — and if it isn’t right, get a full refund within ${REFUND_DAYS} days.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
+      ${LAUNCH_OFFER ? `<div class="card" style="margin:0 0 24px; padding:22px 26px"><h3 style="margin:0 0 6px">Launch offer: the first 100 studios.</h3><p style="margin:0">Solo <strong>₹1,999</strong> · Pro <strong>₹2,999</strong> · Studio <strong>₹4,999</strong>, one-time. The yearly service price stays the same. ${fill('[counter "37 of 100 taken" once Razorpay is live]')}</p></div>` : ''}
       <div class="plans">
         ${plan({ name: 'Free trial', price: '₹0', per: `${TRIAL_DAYS} days, every feature`, items: ['Everything in Studio', 'No card needed', 'Read-only after the trial — nothing is deleted'], href: '/download/', cta: 'Download free' })}
         ${plan({ name: 'Solo', price: '₹2,999', per: 'one-time · yours to keep', items: ['1 computer', 'Drive catalogue and search', 'Your clients and their details', 'Local backups on your computer', '-Client workflow tracking', '-Phone app', '-Cloud backup'], href: '#', cta: 'Buy Solo' })}
