@@ -25,7 +25,7 @@ once it's decided. Started 2026-12-10.
 |---|---|---|---|---|
 | [x] | 9 | Plan names (Solo / Studio / Studio Plus, or others) | Or only 2 plans at launch | Solo / Pro / Studio at launch; Studio Plus hidden until the owner plans it (2026-12-22) |
 | [x] | 10 | Price of each plan (₹) | Discussed lower prices for Indian studios | Solo ₹2,999 · Pro ₹3,999 + ₹1,499/yr · Studio ₹6,999 + ₹2,999/yr (2026-12-23) |
-| [ ] | 11 | One-time or yearly, per plan | Idea so far: Solo one-time; Studio plans with a yearly renewal | One-time for the app; yearly for the service (cloud backup, phones away). First year included — TO CONFIRM |
+| [x] | 11 | One-time or yearly, per plan | Idea so far: Solo one-time; Studio plans with a yearly renewal | One-time for the app; yearly for the service (cloud backup, phones away). First year of service INCLUDED — owner confirmed 2026-12-23 |
 | [x] | 12 | Prices include GST, or plus GST | Depends on item 4 | No GST shown (owner, item 4) |
 | [x] | 13 | Computers per plan | Drafted as 1 / 2 / 4 | Solo 1 · Pro 1 · Studio 2 (Main + Companion) · Studio Plus 5 (1 Main + 4 Companions, later) |
 | [x] | 14 | Phones per plan | Drafted as 0 / 5 / 15 | Solo 0 · Pro 3 (view only: drives, library, client details) · Studio 10 (full team access) · Studio Plus 20 (later) |
