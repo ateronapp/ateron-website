@@ -526,7 +526,15 @@ ${ctaBand('Questions before you install?', 'Read the <a href="/faq/">FAQ</a> or 
 // Kept simple on purpose (owner found the first version confusing): one offer
 // line, three plans with one price each, then a plain comparison table.
 const priceStyle = `<style>
-  .offer{ background:var(--accent); color:#fff; border-radius:var(--radius); padding:14px 20px; margin:0 0 24px; font-weight:600; }
+  .offer{ background:var(--dark); color:#fff; border-radius:var(--radius); padding:30px 32px; margin:0 0 28px; display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:24px; align-items:center; }
+  .offer .tag{ display:inline-block; background:var(--amber); color:var(--dark); font-weight:700; font-size:13px; padding:4px 10px; border-radius:6px; margin-bottom:10px; }
+  .offer h2{ color:#fff; font-size:clamp(26px, 3.6vw, 38px); line-height:1.1; margin:0 0 10px; }
+  .offer p{ margin:0; color:#C9D3E6; font-size:16px; }
+  .offer .saves{ display:grid; gap:10px; }
+  .offer .saves div{ background:var(--dark-2); border:1px solid #24304A; border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; gap:12px; }
+  .offer .saves strong{ color:var(--amber); }
+  .plan .save{ align-self:flex-start; font-size:13px; font-weight:700; color:var(--accent); background:rgba(10,100,246,0.10); padding:3px 9px; border-radius:6px; margin:4px 0 2px; }
+  @media (max-width: 900px){ .offer{ grid-template-columns:1fr; padding:24px 22px; } }
   .plans{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; align-items:stretch; }
   .plan{ border-radius:var(--radius); padding:30px 26px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:6px; }
   .plan.best{ box-shadow:0 0 0 2px var(--accent), 0 30px 60px -30px rgba(10,100,246,0.40); }
@@ -553,10 +561,16 @@ const priceStyle = `<style>
   @media (max-width: 900px){ .plans, .steps{ grid-template-columns:1fr; } }
   @media (max-width: 600px){ .compare{ font-size:13px; } .compare th, .compare td{ padding:10px 8px; } }
 </style>`;
-const offerLine = () => OFFER_STAGE === 'launch' ? 'Launch offer'
+const rupees = (t) => Number(t.replace(/[^0-9]/g, ''));
+const saving = (k) => '₹' + (rupees(PRICES[k].regular) - rupees(priceNow(k))).toLocaleString('en-IN');
+const offerBanner = () => OFFER_STAGE !== 'launch' ? '' : `<div class="offer">
+        <div><span class="tag">Launch offer</span><h2>Save up to ${saving('studio')} on Ateron.</h2><p>Ateron is new, and we want the first studios to grow with us. Buy during the launch and get it at a special price, paid once and yours to keep. The yearly service stays the same small amount.</p></div>
+        <div class="saves">${['solo', 'pro', 'studio'].map((k) => `<div><span>${k[0].toUpperCase() + k.slice(1)}: <s>${PRICES[k].regular}</s> ${priceNow(k)}</span><strong>Save ${saving(k)}</strong></div>`).join('')}</div>
+      </div>`;
+const offerLine = () => OFFER_STAGE === 'launch' ? ''
   : OFFER_STAGE === 'intro' ? `Introductory offer: 50% off every plan until ${INTRO_ENDS()}.` : '';
 const priceNow = (k) => PRICES[k][OFFER_STAGE] || PRICES[k].regular;
-const planCard = (k, o) => `<div class="plan${o.best ? ' best' : ''}">${o.best ? '<span class="ribbon">Most popular</span>' : ''}<h3>${o.name}</h3><p class="for">${o.for}</p>${OFFER_STAGE !== 'regular' ? `<div class="was">${PRICES[k].regular}</div>` : ''}<div class="price">${priceNow(k)}</div><div class="per">one-time · yours to keep</div><div class="yearly">${PRICES[k].yearly ? `+ ${PRICES[k].yearly}/year ${fill('from year 2')}, for cloud backup and phones away from the studio` : 'No yearly fee'}</div><ul>${o.items.map((i) => `<li>${i}</li>`).join('')}</ul><a class="btn ${o.best ? 'btn-primary' : 'btn-ghost'}" href="#">Buy ${o.name}</a></div>`;
+const planCard = (k, o) => `<div class="plan${o.best ? ' best' : ''}">${o.best ? '<span class="ribbon">Most popular</span>' : ''}<h3>${o.name}</h3><p class="for">${o.for}</p>${OFFER_STAGE !== 'regular' ? `<div class="was">${PRICES[k].regular}</div>` : ''}<div class="price">${priceNow(k)}</div>${OFFER_STAGE !== 'regular' ? `<span class="save">Save ${saving(k)}</span>` : ''}<div class="per">one-time · yours to keep</div><div class="yearly">${PRICES[k].yearly ? `+ ${PRICES[k].yearly}/year ${fill('from year 2')}, for cloud backup and phones away from the studio` : 'No yearly fee'}</div><ul>${o.items.map((i) => `<li>${i}</li>`).join('')}</ul><a class="btn ${o.best ? 'btn-primary' : 'btn-ghost'}" href="#">Buy ${o.name}</a></div>`;
 const Y = '<span class="yes">✓</span>', N = '<span class="no">—</span>';
 const COMPARE = [
   ['Computers', '1', '1', '2 (Main + Companion)'],
@@ -577,7 +591,7 @@ if (SHOW_PRICING) write('/pricing/', shell({
   <header class="page-head wrap"><span class="eyebrow">Pricing</span><h1>Free for ${TRIAL_DAYS} days. Then pay once.</h1><p>Every feature free for ${TRIAL_DAYS} days, no card needed. When you buy, you pay once and the app is yours to keep. Full refund within ${REFUND_DAYS} days if it isn’t right for you.</p></header>
   <section class="section" style="padding-top:0">
     <div class="wrap-wide">
-      ${offerLine() ? `<div class="offer">${offerLine()}</div>` : ''}
+      ${offerBanner()}${offerLine() ? `<div class="offer"><div><span class="tag">Offer</span><h2>${offerLine()}</h2></div></div>` : ''}
       <div class="plans">
         ${planCard('solo', { name: 'Solo', for: 'One photographer, one computer.', items: ['Drive catalogue and search', 'Your clients and their details', 'Local backups'] })}
         ${planCard('pro', { name: 'Pro', for: 'Working alone, with cloud safety.', items: ['Everything in Solo', 'Encrypted cloud backup', 'Phone app on 3 phones (view only)'] })}
